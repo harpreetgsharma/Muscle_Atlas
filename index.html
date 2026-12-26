@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muscle Atlas</title>
+<style>
+body {
+  font-family: system-ui, sans-serif;
+  background: #101923;
+  color: #edf4fa;
+  margin: 20px auto;
+  padding: 15px;
+  max-width: 650px;
+}
+button, select {
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  margin: 4px;
+  background: #dce9ef;
+  color: #132333;
+  font-size: 16px;
+}
+svg {
+  width: 100%;
+  height: 360px;
+}
+.muscle {
+  fill: #bd6265;
+  stroke: #101923;
+  stroke-width: 2;
+  cursor: pointer;
+}
+.selected {
+  fill: #ffbd59;
+}
+article {
+  background: #20313e;
+  padding: 18px;
+  border-radius: 16px;
+}
+small {
+  color: #b7cbd8;
+}
+</style>
+</head>
+<body>
+<h1>Muscle Atlas</h1>
+<small>Explore • Learn • Strengthen</small>
+<p>
+<button onclick="draw(0)">Front</button>
+<button onclick="draw(1)">Back</button>
+<button onclick="zoom(1.2)">Zoom +</button>
+<button onclick="zoom(0.8333)">Zoom −</button>
+</p>
+<svg id="body" viewBox="0 0 240 360"></svg>
+<p>Tap a muscle or select its name.</p>
+<select id="pick" onchange="show(this.value)"></select>
+<article id="info"></article>
+<script>
+const data = {
+"Pectoralis major": [
+"Chest",
+"Shoulder horizontal adduction and internal rotation",
+"Dumbbell bench press; push-up; cable fly",
+"Doorway chest stretch",
+"Keep shoulders controlled."
+],
+"Anterior deltoid": [
+"Front shoulder",
+"Shoulder flexion",
+"Overhead press; front raise",
+"Gentle shoulder extension stretch",
+"Avoid arching your lower back."
+],
+"Lateral deltoid": [
+"Outer shoulder",
+"Shoulder abduction",
+"Dumbbell lateral raise; cable lateral raise",
+"Gentle cross-body stretch",
+"Avoid shrugging."
+],
+"Biceps brachii": [
+"Front upper arm",
+"Elbow flexion and forearm supination",
+"Dumbbell curl; cable curl",
+"Gentle straight-arm biceps stretch",
+"Keep upper arms steady."
+],
+"Rectus abdominis": [
+"Abdomen",
+"Trunk flexion",
+"Crunch; reverse crunch",
+"Gentle prone press-up",
+"Avoid pulling your neck."
+],
+"Quadriceps": [
+"Front thigh",
+"Knee extension",
+"Squat; leg press; leg extension",
+"Standing quadriceps stretch",
+"Keep knees aligned with toes."
+],
+"Tibialis anterior": [
+"Front shin",
+"Ankle dorsiflexion",
+"Tibialis raise; band dorsiflexion",
+"Gentle ankle plantarflexion stretch",
+"Use controlled movements."
+],
+"Trapezius": [
+"Upper and middle back",
+"Scapular elevation, retraction and upward rotation",
+"Shrug; row; prone Y raise",
+"Upper trapezius stretch",
+"Choose exercises for the relevant muscle fibers."
+],
+"Posterior deltoid": [
+"Rear shoulder",
+"Shoulder horizontal abduction and extension",
+"Reverse fly; rear-delt row",
+"Cross-body shoulder stretch",
+"Avoid swinging."
+],
+"Latissimus dorsi": [
+"Side of back",
+"Shoulder extension and adduction",
+"Lat pulldown; pull-up",
+"Overhead lat stretch",
+"Avoid excessive back arching."
+],
+"Triceps brachii": [
+"Back upper arm",
+"Elbow extension",
+"Cable pushdown; overhead extension",
+"Overhead triceps stretch",
+"Keep elbows controlled."
+],
+"Gluteus maximus": [
+"Buttocks",
+"Hip extension and external rotation",
+"Hip thrust; squat; Romanian deadlift",
+"Figure-four stretch",
+"Avoid overextending your lower back."
+],
+"Hamstrings": [
+"Back thigh",
+"Knee flexion and, for most fibers, hip extension",
+"Leg curl; Romanian deadlift",
+"Supine hamstring stretch",
+"Hinge at the hips."
+],
+"Gastrocnemius": [
+"Calf",
+"Ankle plantarflexion and knee flexion",
+"Standing calf raise",
+"Straight-knee calf stretch",
+"Move slowly through a comfortable range."
+]
+};
+
+const svg = document.getElementById("body");
+const pick = document.getElementById("pick");
+let z = 1;
+
+function show(name) {
+  pick.value = name;
+  const a = data[name];
+  document.querySelectorAll(".muscle").forEach(e => {
+    e.classList.toggle("selected", e.dataset.name === name);
+  });
+  document.getElementById("info").innerHTML =
+    "<h2>" + name + "</h2>" +
+    "<p><b>Location:</b> " + a[0] + "</p>" +
+    "<p><b>Function:</b> " + a[1] + "</p>" +
+    "<p><b>Strengthening exercises:</b> " + a[2] + "</p>" +
+    "<p><b>Stretching:</b> " + a[3] + "</p>" +
+    "<p><b>Technique:</b> " + a[4] + "</p>";
+}
+
+function zoom(f) {
+  z = Math.max(1, Math.min(2, z * f));
+  svg.setAttribute("viewBox",
+    `${120-120/z} ${180-180/z} ${240/z} ${360/z}`);
+}
+
+function draw(back) {
+  z = 1;
+  zoom(1);
+  svg.innerHTML = `
+  <g fill="#70808b">
+  <ellipse cx="120" cy="27" rx="19" ry="23"/>
+  <path d="M108 47 L132 47 138 58 160 65
+  177 113 191 168 181 175 160 130
+  150 103 146 158 154 188 145 264
+  141 337 122 337 120 215 118 337
+  99 337 95 264 86 188 94 158 90 103
+  80 130 59 175 49 168 63 113 80 65
+  102 58Z"/>
+  </g>`;
+
+  const names = back ? [
+    "Trapezius",
+    "Posterior deltoid",
+    "Latissimus dorsi",
+    "Triceps brachii",
+    "Gluteus maximus",
+    "Hamstrings",
+    "Gastrocnemius"
+  ] : [
+    "Pectoralis major",
+    "Anterior deltoid",
+    "Lateral deltoid",
+    "Biceps brachii",
+    "Rectus abdominis",
+    "Quadriceps",
+    "Tibialis anterior"
+  ];
+
+  const shapes = back ? [
+    "M120 52 L101 60 92 82 120 112 148 82 139 60Z",
+    "M91 65 Q74 65 76 91 L92 96Z",
+    "M95 87 L118 114 118 153 96 139Z",
+    "M76 94 L88 98 76 135 65 132Z",
+    "M94 157 Q119 150 119 185 Q100 199 88 182Z",
+    "M90 192 L117 193 115 252 100 262Z",
+    "M101 269 Q119 259 116 305 L109 329 100 306Z"
+  ] : [
+    "M94 68 Q108 60 119 72 L119 98 94 91Z",
+    "M90 65 L96 70 94 90 82 88Z",
+    "M81 68 Q70 76 76 94 L84 89Z",
+    "M76 96 L87 99 76 135 65 132Z",
+    "M106 102 L134 102 133 151 120 163 107 151Z",
+    "M91 180 L118 182 116 250 102 262 95 235Z",
+    "M101 269 L113 269 110 326 103 329Z"
+  ];
+
+  names.forEach((name, i) => {
+    function add(mirror) {
+      const e = document.createElementNS(
+        "http://www.w3.org/2000/svg", "path");
+      e.setAttribute("d", shapes[i]);
+      e.setAttribute("class", "muscle");
+      e.setAttribute("tabindex", "0");
+      e.setAttribute("aria-label", name);
+      e.dataset.name = name;
+      if (mirror) {
+        e.setAttribute("transform",
+          "translate(240 0) scale(-1 1)");
+      }
+      e.onclick = () => show(name);
+      e.onkeydown = event => {
+        if (event.key === "Enter") show(name);
+      };
+      svg.append(e);
+    }
+    add(false);
+    if (!(back && i === 0) && !(!back && i === 4)) {
+      add(true);
+    }
+  });
+
+  pick.innerHTML = names.map(name =>
+    "<option>" + name + "</option>").join("");
+  show(names[0]);
+}
+draw(0);
+</script>
+<p><small>
+Version 1 — Simplified educational anatomy diagram.
+14 muscles and muscle groups.
+Not a complete anatomical reference.
+</small></p>
+</body>
+</html>
