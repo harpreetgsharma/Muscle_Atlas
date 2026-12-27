@@ -1,0 +1,29 @@
+MUSCLE ATLAS — EXERCISE LAB UPDATE
+
+1. Extract this ZIP (right-click on Windows > Extract All).
+2. Open https://github.com/harpreetgsharma/Muscle_Atlas
+3. Click Add file > Upload files.
+4. Upload ONLY muscle-atlas-exercises.html from the extracted ZIP.
+5. Commit changes to main. Keep the existing index.html, muscle-atlas-3d.html,
+   README.txt and ecorche.meshopt.glb unchanged.
+6. Wait for GitHub Pages deployment, then open:
+   https://harpreetgsharma.github.io/Muscle_Atlas/muscle-atlas-exercises.html
+
+The new webpage reuses the already-hosted anatomical GLB.
+Start in Exercise library mode; choose Strength, Pilates or Yoga, look up
+an exercise, and rotate the model. Gold = primary / main targets;
+teal = supporting / stabilizing muscles. Use Isolate selection to hide
+non-target anatomy, or switch to Anatomy to explore the original guides.
+Both sides are shown and the body is not posed or animated. This is an
+educational representation of typical muscle roles, not measured activation.
+The 3D viewer requires WebGL and internet access for its existing Three.js
+dependencies.
+
+3D model: Écorché (https://github.com/Charleeh/ecorche), CC BY-SA 4.0,
+based on BodyParts3D and Z-Anatomy. See the credits in the page and original
+README.txt. The existing GLB geometry is reused unchanged.
+
+Tested: JavaScript syntax, initialization, search and filtering logic,
+role mapping to actual 634 GLB meshes, mode switching, and structure
+detail logic. Live 3D rendering and mobile layout must be tested after
+publishing because the local test browser does not have working WebGL.

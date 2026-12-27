@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muscle Atlas · Exercise Lab</title>
+<meta name="theme-color" content="#142928">
+<style>
+:root{color-scheme:light;--ink:#183432;--sub:#637572;--paper:#f6f8f5;--panel:#fff;--line:#dde5e0;--teal:#17675c;--gold:#f8b86d;--stage:#102827}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #f2ad56;outline-offset:3px}a{color:var(--teal)}header{background:#fff;border-bottom:1px solid var(--line);padding:20px clamp(18px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:18px}header h1{font-size:25px;letter-spacing:-.7px;margin:0}header p{margin:4px 0 0;color:var(--sub);font-size:13px}header a{font-size:13px;font-weight:600}main{max-width:1440px;margin:0 auto;padding:24px clamp(12px,3vw,38px) 36px}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(325px,1fr);gap:18px;align-items:start}.viewer,.detail{border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}.viewer{background:var(--stage);color:#eff8f4}.viewTop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #ffffff17}.viewTop strong{font-size:14px}.viewTop small{color:#afc6c0;font-size:12px}.controls{display:flex;flex-wrap:wrap;gap:6px}.controls button{background:#294541;color:#edf7f3;border:1px solid #ffffff20;padding:9px 12px;border-radius:9px;font-weight:600;font-size:13px;min-height:40px}.controls button:hover{background:#3b5c55}.controls button[aria-pressed=true]{background:#e0f4ed;color:#164a3d}.stage{height:clamp(420px,66vh,720px);position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#2f4c46,#102827 72%)}#canvas{position:absolute;inset:0;touch-action:none;cursor:grab}#canvas:active{cursor:grabbing}#canvas canvas{display:block;width:100%;height:100%}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;padding:32px;text-align:center}.overlay>div{max-width:300px;background:#142c2aeb;border:1px solid #ffffff22;border-radius:14px;padding:22px}.overlay strong{display:block;font-size:19px}.overlay p{color:#c7dbd2;line-height:1.5;font-size:13px}.overlay.hidden{display:none}.tag{position:absolute;bottom:16px;left:16px;right:16px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;color:#d7e8e0;font-size:12px}.layers{padding:13px 16px;border-top:1px solid #ffffff17;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font-size:13px}.layers label{display:flex;align-items:center;gap:7px}.layers input{accent-color:#79c4ae;width:17px;height:17px}.detail{padding:20px}.detail h2{margin:4px 0 6px;font-size:25px;letter-spacing:-.6px}.detail h3{font-size:14px;margin:19px 0 7px}.muted{font-size:13px;color:var(--sub);line-height:1.5}.search{display:grid;gap:8px;margin-bottom:20px}.search label{font-weight:650;font-size:13px}.search input,.search select{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:white;color:var(--ink)}.search select{max-width:100%}.search button,.local{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--teal);font-weight:650;font-size:13px}.search button:hover,.local:hover{background:#e9f2ee}.details-head{border-top:1px solid var(--line);padding-top:16px}.region{display:block;font-size:12px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:1px}.facts{margin:18px 0 0;display:grid;gap:0}.fact{padding:12px 0;border-top:1px solid var(--line)}.fact dt{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:5px}.fact dd{margin:0;font-size:15px;line-height:1.5}.cue{background:#edf5ee;border:1px solid #d8e8dc;border-radius:12px;margin-top:14px;padding:14px;font-size:14px;line-height:1.5}.cue strong{display:block;color:#285a47;font-size:12px;margin-bottom:5px}.note{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}.source{font-size:12px;line-height:1.55;color:var(--sub);max-width:900px;margin:16px 0 0}.source a{color:inherit}.local{display:inline-block;margin:8px 0;cursor:pointer}.local input{display:none}#status{color:#b9cfc7}.loading-bar{height:4px;width:100%;background:#38554b;border-radius:6px;overflow:hidden}.loading-bar span{display:block;width:35%;height:100%;background:#a2daca;animation:slide 1.5s infinite alternate ease-in-out}@keyframes slide{to{transform:translateX(185%)}}@media(max-width:780px){header{padding:15px 16px}header h1{font-size:22px}header p{font-size:12px}header a{font-size:12px}.layout{grid-template-columns:minmax(0,1fr);gap:12px}main{padding:12px 10px 26px}.viewTop{padding:12px;gap:9px}.stage{height:clamp(390px,54vh,620px)}.controls{gap:5px}.controls button{padding:9px 10px}.detail{padding:16px}.tag{font-size:11px}.layers{padding:11px 12px;gap:12px}.details-head h2{font-size:23px}}@media(prefers-reduced-motion:reduce){.loading-bar span{animation:none}}
+
+.modebar{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;border:1px solid var(--line);border-radius:12px;background:#f0f4f0;margin-bottom:17px}.modebar button{border:0;padding:11px 8px;border-radius:8px;background:transparent;color:var(--sub);font-size:13px;font-weight:650}.modebar button[aria-selected=true]{background:var(--teal);color:white;box-shadow:0 2px 6px #103d3020}.exerciseFilters{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0 12px}.exerciseFilters button{padding:8px 11px;border:1px solid var(--line);border-radius:30px;background:white;color:var(--ink);font-size:12px;font-weight:650}.exerciseFilters button[aria-pressed=true]{background:#d9ede4;color:#11513d;border-color:#afcfbf}.exerciseSearch{display:grid;gap:8px;margin-bottom:13px}.exerciseSearch label{font-weight:650;font-size:13px}.exerciseSearch input,.exerciseSearch select{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:white;color:var(--ink)}.exerciseMeta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:7px 0 15px}.exerciseMeta span{font-size:12px;color:var(--sub)}.roles{display:grid;gap:10px;margin:14px 0 18px}.roleBox{padding:12px;border-radius:11px;border:1px solid var(--line);background:#f8faf8}.roleHead{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:750;margin-bottom:8px}.swatch{height:12px;width:12px;display:inline-block;border-radius:4px;flex:none;border:1px solid #ffffff48}.primary{background:#ffbe69}.secondary{background:#5dcfc1}.roleBox .swatch{border:1px solid #0001}.roleList{display:flex;flex-wrap:wrap;gap:5px}.roleList span{font-size:12px;padding:5px 8px;border-radius:6px;background:#eef1ec;line-height:1.25}.primaryBox{background:#fff7e8;border-color:#f1d8b1}.secondaryBox{background:#eaf8f4;border-color:#cee7df}.primaryBox .roleList span{background:#fbe8ca}.secondaryBox .roleList span{background:#d8f0e8}.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 16px;border-top:1px solid #ffffff17;color:#d8e8e1;font-size:12px}.legend span{display:flex;align-items:center;gap:6px}.legend .ex-note{font-size:11px;color:#b9cfc7;margin-left:auto}.selectionInfo{margin:12px 0 0;padding:10px 12px;background:#f0f4ee;border-radius:9px;border:1px solid var(--line);font-size:13px;line-height:1.4}.selectionInfo button{margin-top:7px;padding:7px 10px;background:white;border:1px solid var(--line);border-radius:7px;color:var(--teal);font-weight:650;font-size:12px}.selectionInfo strong{display:block}.details-head #exerciseName{margin:5px 0 3px}.steps{padding-left:19px;margin:5px 0 0;line-height:1.5;font-size:15px}.steps li{margin-bottom:6px}.lengthened{margin:14px 0;padding:10px 12px;background:#f5f5f0;border-radius:10px;font-size:13px;line-height:1.5}.exerciseTitleRow{display:flex;align-items:start;gap:8px;justify-content:space-between}.exerciseTitleRow button{font-size:12px;line-height:1.2;border:1px solid var(--line);border-radius:9px;background:white;color:var(--teal);padding:9px;white-space:nowrap;font-weight:650}.exerciseTitleRow button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}@media(max-width:780px){.legend{padding:10px 12px;gap:8px 12px}.legend .ex-note{margin-left:0;width:100%}.exerciseFilters button{padding:8px 10px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header><div><h1>Muscle Atlas</h1><p>Exercise lab · functional anatomy &amp; movement</p></div><a href="./muscle-atlas-3d.html">Original 3D atlas</a></header>
+<main>
+<div class="layout">
+<section class="viewer" aria-label="3D anatomy explorer">
+<div class="viewTop"><div><strong>3D explorer</strong><br><small id="status" role="status">Preparing model…</small></div><div class="controls"><button id="front">Front</button><button id="back">Back</button><button id="side">Side</button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset">Reset</button></div></div>
+<div class="stage"><div id="canvas" aria-label="Interactive 3D anatomy model. Drag to rotate and tap a structure to select it."></div><div id="overlay" class="overlay"><div><strong id="loadTitle">Loading anatomy</strong><p id="loadMessage">The first load downloads the open anatomical model. You can explore the muscle guides while it loads.</p><div class="loading-bar" id="progress"><span></span></div></div></div><div class="tag"><span>Drag to rotate · pinch or scroll to zoom</span><span>Tap to select</span></div></div>
+<div class="legend" id="activationLegend"><span><i class="swatch primary"></i> Primary / main target</span><span><i class="swatch secondary"></i> Supporting / stabilizing</span><span class="ex-note">Both sides shown · qualitative roles</span></div><div class="layers"><label><input type="checkbox" id="surface" checked> Surface muscles</label><label><input type="checkbox" id="deep" checked> Deep muscles</label><label><input type="checkbox" id="bones" checked> Skeleton</label><label><input type="checkbox" id="isolate"> Isolate selection</label></div>
+</section>
+<aside class="detail" aria-label="Anatomy and exercise details">
+<div class="modebar" role="tablist" aria-label="Explorer mode"><button role="tab" id="exerciseTab" aria-controls="exercisePane" aria-selected="true">Exercise library</button><button role="tab" id="anatomyTab" aria-controls="anatomyPane" aria-selected="false">Anatomy</button></div>
+<div id="exercisePane" role="tabpanel" aria-labelledby="exerciseTab">
+<div class="exerciseSearch"><label for="exerciseQuery">Search exercises or muscle groups</label><input id="exerciseQuery" type="search" placeholder="e.g. squats, glutes, Pilates" autocomplete="off"><div class="exerciseFilters" aria-label="Exercise category"><button data-cat="All" aria-pressed="true">All</button><button data-cat="Strength" aria-pressed="false">Strength</button><button data-cat="Pilates" aria-pressed="false">Pilates</button><button data-cat="Yoga" aria-pressed="false">Yoga</button></div><select id="exercisePick" aria-label="Matching exercises"></select><span id="exerciseCount" class="muted" role="status"></span></div>
+<div class="details-head" id="exerciseDetail" aria-live="polite"><span class="region" id="exerciseCategory">Strength</span><div class="exerciseTitleRow"><h2 id="exerciseName"></h2><button id="bestView" title="Rotate to preferred view" disabled>Best view</button></div><div class="exerciseMeta"><span id="exerciseEquipment"></span></div>
+<div class="roles"><div class="roleBox primaryBox"><div class="roleHead"><i class="swatch primary"></i>Primary / main targets</div><div class="roleList" id="primaryList"></div></div><div class="roleBox secondaryBox"><div class="roleHead"><i class="swatch secondary"></i>Supporting / stabilizing</div><div class="roleList" id="secondaryList"></div></div></div>
+<div id="structureReadout" class="selectionInfo" hidden><strong id="structureName"></strong><span id="structureRole"></span><br><button id="structureAnatomy">View anatomy</button></div>
+<h3>How to perform</h3><ol class="steps"><li id="exerciseSetup"></li><li id="exerciseMovement"></li></ol><div class="cue"><strong>Teaching cue</strong><span id="exerciseCue"></span></div><h3>Beginner modification</h3><p class="muted" id="exerciseModify"></p><div id="exerciseLengthened" class="lengthened" hidden></div></div>
+<div class="note"><p class="muted">The standing anatomical model colours major muscle roles for a typical version of each movement; it does not animate the exercise or measure activation. Both sides are shown even for unilateral poses. Muscle involvement changes with technique, load and phase.</p></div>
+</div>
+<div id="anatomyPane" role="tabpanel" aria-labelledby="anatomyTab" hidden>
+<div class="search"><label for="query">Find a muscle or structure</label><input type="search" id="query" placeholder="e.g. gluteus, hamstrings, deltoid" autocomplete="off"><select id="pick" size="1" aria-label="Matching muscles and structures"><option>Loading structures…</option></select><button id="clear">Clear selection</button></div>
+<div class="details-head" aria-live="polite"><span class="region" id="region">Muscle explorer</span><h2 id="name">Select a structure</h2><p class="muted" id="sub">Tap the 3D body or choose a muscle from the list to see its guide.</p><dl class="facts" id="facts"></dl><div class="cue" id="cue" hidden><strong>Teaching cue</strong><span id="cueText"></span></div></div>
+<div class="note"><p class="muted">Muscle guides cover the original 14 fitness targets plus the whole deltoid. The 3D model has many more individually named structures; details for those will be added in a later release.</p><label class="local" for="local">Open a downloaded GLB model<input type="file" id="local" accept=".glb"></label><p class="muted">Educational resource, not a diagnostic tool.</p></div>
+</div></aside>
+</div>
+<p class="source">3D model: <a href="https://github.com/Charleeh/ecorche" target="_blank" rel="noopener">Écorché</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Based on BodyParts3D © Database Center for Life Science (CC BY 4.0) and Z-Anatomy by Gauthier Kervyn (CC BY-SA 4.0). <a href="https://github.com/Charleeh/ecorche/blob/main/ATTRIBUTION.md" target="_blank" rel="noopener">Full model credits</a>. Geometry unchanged. A single adult male anatomical reference model; individual anatomy varies.</p><p class="source">Exercise reference material: <a href="https://www.acefitness.org/resources/everyone/exercise-library/" target="_blank" rel="noopener">ACE Exercise Library</a> · <a href="https://www.verywellfit.com/the-first-10-pilates-mat-exercises-and-more-2704611" target="_blank" rel="noopener">Pilates mat exercise reference</a> · <a href="https://www.yogajournal.com/poses/warrior-ii-pose/" target="_blank" rel="noopener">Yoga pose reference</a>. Original teaching summaries; not measured EMG data or individualized medical advice.</p>
+</main>
+<script>
+const data={
+'Pectoralis major':['Chest','Horizontal adduction and internal rotation of shoulder','Dumbbell bench press; push-up; cable fly','Doorway chest stretch','Keep shoulders controlled; avoid excessive elbow flare.'],
+'Anterior deltoid':['Front shoulder','Shoulder flexion','Overhead press; front raise','Gentle shoulder extension stretch','Avoid arching the lower back.'],
+'Lateral deltoid':['Outer shoulder','Shoulder abduction','Dumbbell lateral raise; cable lateral raise','Gentle cross-body stretch','Lift with control; avoid shrugging.'],
+'Biceps brachii':['Front upper arm','Elbow flexion and forearm supination','Dumbbell curl; supinated cable curl','Gentle straight-arm biceps stretch','Keep upper arm steady.'],
+'Rectus abdominis':['Abdomen','Trunk flexion; posterior pelvic tilt','Crunch; reverse crunch','Gentle prone press-up if comfortable','Avoid pulling the neck.'],
+'Quadriceps':['Front thigh','Knee extension; rectus femoris also flexes hip','Squat; leg press; knee extension','Standing quadriceps stretch','Track knees in line with toes.'],
+'Tibialis anterior':['Front shin','Ankle dorsiflexion','Tibialis raise; band dorsiflexion','Gentle ankle plantarflexion stretch','Move slowly without forcing range.'],
+'Trapezius':['Upper and mid back','Scapular elevation, retraction and upward rotation; lower fibers assist depression','Shrug; prone Y raise; row','Gentle upper trapezius stretch','Choose exercise according to fiber region.'],
+'Posterior deltoid':['Rear shoulder','Shoulder horizontal abduction and extension','Reverse fly; rear-delt row','Cross-body shoulder stretch','Avoid swinging.'],
+'Latissimus dorsi':['Side of back','Shoulder extension and adduction','Lat pulldown; pull-up; straight-arm pulldown','Overhead lat stretch','Avoid excessive lower-back arch.'],
+'Triceps brachii':['Back upper arm','Elbow extension','Cable pushdown; overhead triceps extension','Overhead triceps stretch','Keep elbows controlled.'],
+'Gluteus maximus':['Buttocks','Hip extension and external rotation','Hip thrust; squat; Romanian deadlift','Figure-four stretch','Avoid overextending the lower back.'],
+'Hamstrings':['Back thigh','Knee flexion; most also extend hip','Leg curl; Romanian deadlift','Supine hamstring stretch','Hinge at hips with a neutral spine.'],
+'Gastrocnemius':['Calf','Ankle plantarflexion; assists knee flexion','Standing calf raise','Straight-knee calf stretch','Use controlled full comfortable range.']};
+data['Deltoid']=['Shoulder','Anterior fibers assist flexion; lateral fibers assist abduction; posterior fibers assist extension and horizontal abduction','Overhead press; lateral raise; reverse fly','Gentle cross-body shoulder stretch','Use controlled motion and choose the exercise for the intended region.'];
+const attachments={
+'Deltoid':['Lateral clavicle, acromion and spine of scapula','Deltoid tuberosity of humerus'],
+'Pectoralis major':['Medial clavicle, sternum and upper costal cartilages','Humerus at the lateral lip of the intertubercular groove'],
+'Anterior deltoid':['Lateral third of clavicle','Deltoid tuberosity of humerus'],
+'Lateral deltoid':['Acromion of scapula','Deltoid tuberosity of humerus'],
+'Posterior deltoid':['Spine of scapula','Deltoid tuberosity of humerus'],
+'Biceps brachii':['Long head: supraglenoid tubercle; short head: coracoid process','Radial tuberosity and bicipital aponeurosis'],
+'Rectus abdominis':['Pubic crest and pubic symphysis','Xiphoid process and costal cartilages of ribs 5–7'],
+'Quadriceps':['Rectus femoris: anterior inferior iliac spine and rim above acetabulum; vasti: femur','Patella via quadriceps tendon, then tibial tuberosity via patellar ligament'],
+'Tibialis anterior':['Lateral condyle and proximal lateral tibia, interosseous membrane','Medial cuneiform and base of first metatarsal'],
+'Trapezius':['Occiput, nuchal ligament and C7–T12 spinous processes','Lateral clavicle, acromion and scapular spine'],
+'Latissimus dorsi':['Lower thoracic vertebrae, thoracolumbar fascia, iliac crest and lower ribs','Floor of intertubercular groove of humerus'],
+'Triceps brachii':['Long head: infraglenoid tubercle; lateral and medial heads: posterior humerus','Olecranon of ulna'],
+'Gluteus maximus':['Posterior ilium, sacrum and coccyx','Iliotibial tract and gluteal tuberosity of femur'],
+'Hamstrings':['Mostly ischial tuberosity; short head of biceps femoris: femur','Medial proximal tibia or fibular head, depending on muscle'],
+'Gastrocnemius':['Medial and lateral femoral condyles','Calcaneus via Achilles tendon']
+};
+const $=id=>document.getElementById(id);
+const normalize=s=>String(s||'').toLowerCase().replace(/[_-]/g,' ').replace(/\s+/g,' ');
+const patterns={
+'Pectoralis major':/pectoralis major/,'Anterior deltoid':/deltoid.*(anterior|clavicul)|(anterior|clavicul).*deltoid/,'Lateral deltoid':/deltoid.*(middle|lateral|acromial)|(middle|lateral|acromial).*deltoid/,'Posterior deltoid':/deltoid.*(posterior|spinal)|(posterior|spinal).*deltoid/,'Biceps brachii':/biceps brachii/,'Rectus abdominis':/rectus abdominis/,'Quadriceps':/quadriceps|rectus femoris|vastus (lateralis|medialis|intermedius)/,'Tibialis anterior':/tibialis anterior/,'Trapezius':/trapezius/,'Latissimus dorsi':/latissimus dorsi/,'Triceps brachii':/triceps brachii/,'Gluteus maximus':/gluteus maximus/,'Hamstrings':/hamstrings|biceps femoris|semitendinosus|semimembranosus/,'Gastrocnemius':/gastrocnemius/,'Deltoid':/deltoid/
+};
+function groupFor(name){return Object.keys(patterns).find(k=>patterns[k].test(normalize(name)))||null}
+const ROLE_GROUPS={
+ pec:['Pectoralis major',/pectoralis major/],pecUpper:['Upper pectoralis major',/clavicul.*pectoralis major|pectoralis major.*clavicul/],
+ antD:['Anterior deltoid',/(clavicul|anterior).*deltoid|deltoid.*(clavicul|anterior)/],
+ latD:['Lateral deltoid',/(acromial|middle|lateral).*deltoid|deltoid.*(acromial|middle|lateral)/],
+ rearD:['Posterior deltoid',/(spinal|posterior).*deltoid|deltoid.*(spinal|posterior)/],
+ tri:['Triceps brachii',/triceps brachii/],bi:['Biceps brachii',/biceps brachii/],brach:['Brachialis',/\bbrachialis\b/],brachR:['Brachioradialis',/brachioradialis/],
+ lats:['Latissimus dorsi',/latissimus dorsi/],teres:['Teres major',/teres major/],rhom:['Rhomboids',/rhomboid (major|minor)/],
+ trapU:['Upper trapezius',/(descending|upper).*trapezius|trapezius.*(descending|upper)/],
+ trapM:['Middle trapezius',/(transverse|middle).*trapezius|trapezius.*(transverse|middle)/],
+ trapL:['Lower trapezius',/(ascending|lower).*trapezius|trapezius.*(ascending|lower)/],
+ serr:['Serratus anterior',/serratus anterior/],cuff:['Rotator cuff',/supraspinatus|infraspinatus|teres minor|subscapularis/],
+ extRot:['Infraspinatus & teres minor',/infraspinatus|teres minor/],
+ spinal:['Erector spinae',/iliocostalis|longissimus|\bspinalis thoracis/],mult:['Multifidus',/multifidus/],
+ rect:['Rectus abdominis',/rectus abdominis/],oblique:['Obliques',/(external|internal) oblique/],ta:['Transversus abdominis',/transversus abdominis/],
+ ql:['Quadratus lumborum',/quadratus lumborum/],
+ glmax:['Gluteus maximus',/gluteus maximus/],glmed:['Gluteus medius',/gluteus medius/],glmin:['Gluteus minimus',/gluteus minimus/],
+ tfl:['Tensor fasciae latae',/tensor fasciae latae/],
+ quad:['Quadriceps',/rectus femoris|vastus (lateralis|medialis|intermedius)|quadriceps/],
+ ham:['Hamstrings',/biceps femoris|semitendinosus|semimembranosus/],
+ hamHip:['Hamstrings (hip extensors)',/long head.*biceps femoris|semitendinosus|semimembranosus/],
+ add:['Hip adductors',/adductor (longus|brevis|magnus|minimus)|gracilis|pectineus/],addMag:['Adductor magnus',/adductor magnus/],
+ iliop:['Iliopsoas',/psoas major|\biliacus\b/],
+ calfG:['Gastrocnemius',/gastrocnemius/],calfS:['Soleus',/\bsoleus\b/],
+ tibA:['Tibialis anterior',/tibialis anterior/],ankle:['Ankle stabilizers',/tibialis posterior|fibularis (brevis|longus)/],
+ hipER:['Deep hip external rotators',/piriformis|obturator (internus|externus)|gemellus (superior|inferior)|quadratus femoris/],
+ grip:['Forearm flexors',/flexor (carpi radialis|carpi ulnaris|digitorum profundus|digitorum superficialis)/]
+};
+// [name, category, equipment, primary keys, supporting keys, preferred view, setup, movement, cue, modification, optional lengthened note]
+const EXERCISES=[
+ ['Goblet squat','Strength','Dumbbell / kettlebell',['quad','glmax'],['addMag','spinal','rect','oblique','glmed','calfS'],'front','Hold a weight close to your chest, with feet comfortably apart.','Sit down between your hips, then stand by extending hips and knees.','Keep the whole foot grounded and let the knees follow the toes.','Use a box or chair as a depth target; begin unloaded.'],
+ ['Leg press','Strength','Leg press machine',['quad','glmax'],['addMag','hamHip','calfS'],'front','Adjust the seat and place your feet securely on the platform.','Bend hips and knees within a controlled range; press the platform away.','Keep the pelvis supported and avoid forcefully locking the knees.','Reduce the load or range until you can maintain contact with the seat.'],
+ ['Leg extension','Strength','Leg extension machine',['quad'],[],'front','Set the machine pivot in line with your knees and the pad above your ankles.','Extend the knees smoothly, then lower with control.','Keep hips supported, without kicking or swinging.','Use a lighter resistance and a comfortable range.'],
+ ['Seated leg curl','Strength','Leg curl machine',['ham'],['calfG'],'back','Align the machine pivot with your knees and secure the thigh pad.','Bend the knees against resistance and return slowly.','Avoid lifting your hips or rushing the return.','Choose a lighter resistance and check the machine adjustment.'],
+ ['Romanian deadlift','Strength','Dumbbells / barbell',['glmax','hamHip','addMag'],['spinal','mult','ta','oblique','grip'],'back','Stand with weights close to your thighs and knees slightly softened.','Hinge at the hips, then return to standing by extending the hips.','Send hips back; keep the load close and the spine controlled.','Practice a bodyweight hinge or shorten the range.'],
+ ['Hip thrust','Strength','Bench / barbell',['glmax'],['hamHip','addMag','rect','oblique'],'back','Support the upper back on a stable bench and place feet flat.','Drive through your feet to lift the hips; lower under control.','Finish with hips extended rather than arching your lower back.','Start with a floor glute bridge.'],
+ ['Hip abduction','Strength','Hip abduction machine / band',['glmed','glmin'],['tfl','glmax'],'back','Sit upright with pads against the outer thighs, or use a band.','Move thighs apart against resistance without rocking your trunk.','Control the return; keep the pelvis steady.','Use a lighter band or smaller range.'],
+ ['Standing calf raise','Strength','Bodyweight / dumbbells',['calfG','calfS'],['ankle'],'back','Stand with feet stable and support nearby for balance.','Rise onto the balls of your feet and lower the heels slowly.','Keep weight distributed evenly across the forefoot.','Use both feet and a handrail or wall.'],
+ ['Step-up','Strength','Step / dumbbells',['quad','glmax'],['glmed','glmin','addMag','calfS','oblique'],'front','Place your whole foot on a secure low step.','Press through the lead foot to stand tall, then step down with control.','Try not to push excessively from the trailing foot.','Lower the step height and use support.'],
+ ['Reverse lunge','Strength','Bodyweight / dumbbells',['quad','glmax'],['glmed','add','hamHip','oblique'],'front','Start tall, feet about hip-width apart.','Step backward and lower both knees comfortably, then return to standing.','Keep the front foot stable and the front knee tracking naturally.','Hold a rail or shorten the step.'],
+ ['Dumbbell bench press','Strength','Bench / dumbbells',['pec','tri'],['antD','cuff'],'front','Lie on a stable bench with feet supported and weights near the chest.','Press upward, then lower under control.','Keep wrists stacked and choose an elbow angle comfortable for the shoulders.','Use lighter dumbbells or a chest press machine.'],
+ ['Incline dumbbell press','Strength','Incline bench / dumbbells',['pecUpper','antD','tri'],['cuff'],'front','Set a modest incline and position dumbbells near the upper chest.','Press up and lower slowly.','Keep the shoulders controlled and avoid excessive back arch.','Reduce the incline or load.'],
+ ['Push-up','Strength','Bodyweight',['pec','tri'],['antD','serr','rect','oblique','ta','glmax'],'front','Set hands under or slightly wider than shoulders and establish a long body line.','Bend elbows to lower the chest; press the floor away.','Move your torso as one unit and keep the neck long.','Use a wall or elevated bench.'],
+ ['Cable chest fly','Strength','Dual cable station',['pec'],['antD','cuff'],'front','Stand between cables with stable feet and elbows softly bent.','Bring the arms together in front of the chest; return slowly.','Keep a consistent elbow bend and avoid forcing the stretch behind the body.','Reduce the load or use a shorter arc.'],
+ ['Dumbbell overhead press','Strength','Dumbbells',['antD','latD','tri'],['trapU','trapL','serr','cuff','ta','oblique'],'front','Hold weights near shoulder height with a stable stance.','Press overhead through a comfortable arc; lower smoothly.','Keep ribs stacked over pelvis and avoid excessive back arch.','Try a supported seated version or lighter weights.'],
+ ['Dumbbell lateral raise','Strength','Dumbbells',['latD'],['supraspinatus','trapU','serr'],'front','Stand tall with light weights at your sides.','Lift the arms out slightly forward of the body, then lower.','Lead gently with elbows, avoiding momentum or excessive shrugging.','Use lighter weights or a shorter range.'],
+ ['Reverse fly','Strength','Dumbbells / pec deck',['rearD'],['rhom','trapM','extRot'],'back','Use a supported chest position or a controlled hip hinge.','Open arms out to the sides, then return slowly.','Keep elbows soft and avoid jerking the shoulders back.','Choose light resistance or a supported machine.'],
+ ['Lat pulldown','Strength','Cable pulldown machine',['lats','teres'],['bi','brach','brachR','trapL','rhom','rearD'],'back','Secure your thighs and use a comfortable grip on the bar.','Pull toward the upper chest, then return overhead in control.','Lead with elbows and avoid swinging or pulling behind the head.','Reduce load and use a neutral-grip handle if comfortable.'],
+ ['Assisted pull-up','Strength','Assisted pull-up machine',['lats','teres','bi'],['brach','brachR','trapL','rhom','rearD','rect'],'back','Select enough assistance and hold a comfortable grip.','Draw your chest upward by pulling the elbows down; lower under control.','Avoid kipping and keep shoulders controlled.','Increase assistance or use a lat pulldown.'],
+ ['Seated cable row','Strength','Cable row machine',['lats','rhom','trapM'],['rearD','bi','brach','brachR','teres','spinal'],'back','Sit tall with feet supported and arms extended comfortably.','Draw elbows back without swinging, then return.','Let shoulder blades move naturally and keep the torso steady.','Use a lighter load or chest-supported row.'],
+ ['Face pull','Strength','Cable / rope',['rearD','extRot','trapM'],['rhom','trapL'],'back','Set a rope around upper chest to face height and establish a stable stance.','Draw the rope toward the face with elbows moving outward and hands separating.','Keep neck relaxed and use a controlled load.','Use a light band and smaller range.'],
+ ['Dumbbell biceps curl','Strength','Dumbbells',['bi','brach'],['brachR','grip'],'front','Stand tall with palms forward and elbows near your sides.','Bend elbows to lift the weights, then lower slowly.','Avoid swinging the torso or letting elbows drift forward.','Choose light weights or perform one arm at a time.'],
+ ['Hammer curl','Strength','Dumbbells',['brach','brachR','bi'],['grip'],'front','Hold dumbbells with palms facing each other.','Flex elbows while retaining a neutral grip; lower slowly.','Keep wrists neutral and the upper arms steady.','Perform seated with lighter weights.'],
+ ['Cable triceps pushdown','Strength','Cable / rope',['tri'],['grip'],'back','Hold the attachment with elbows beside your ribs.','Extend elbows downward and return without moving the upper arms excessively.','Avoid leaning into the cable or forcefully snapping elbows straight.','Use light resistance and a comfortable attachment.'],
+ ['Overhead triceps extension','Strength','Cable / dumbbell',['tri'],['cuff','ta'],'back','Position upper arms overhead comfortably and hold the resistance securely.','Bend elbows, then extend them while the upper arms remain steady.','Keep ribs controlled and elbows in a comfortable position.','Try a pushdown if overhead positioning is uncomfortable.'],
+ ['Forearm plank','Strength','Mat',['rect','oblique','ta'],['serr','antD','glmax','quad','mult'],'front','Place elbows under shoulders and extend legs behind you.','Maintain a stable body line while breathing steadily.','Avoid sagging through the lower back.','Place your knees on the floor or use an elevated surface.'],
+ ['The Hundred','Pilates','Mat',['rect','oblique','ta'],['iliop','quad','antD','lats'],'front','Lie supine with legs in tabletop or another manageable position.','Curl the upper torso if comfortable and pump the arms rhythmically while breathing.','Maintain a stable pelvis and breathe continuously.','Keep head on mat and feet down or legs in tabletop.'],
+ ['Tabletop toe taps','Pilates','Mat',['ta','oblique','rect'],['iliop','quad','mult'],'front','Lie on the back with hips and knees bent in tabletop.','Alternate lowering one foot to tap the mat, then return.','Move only as far as you can keep your trunk and pelvis steady.','Start with both feet down and lift or slide one leg at a time.'],
+ ['Single-leg stretch','Pilates','Mat',['rect','oblique','ta'],['iliop','quad'],'front','Begin supine with one knee drawn in and the other leg supported or extended.','Alternate legs smoothly as the torso stays controlled.','Keep breath steady and avoid pulling on the neck.','Keep head down or keep the extending leg higher.'],
+ ['Double-leg stretch','Pilates','Mat',['rect','oblique','ta'],['iliop','quad','antD','serr'],'front','Start supine in tabletop, with the head supported if needed.','Reach limbs away in a controlled arc, then draw them back.','Reduce the limb range if the pelvis or rib cage loses control.','Move only arms or one leg at a time.'],
+ ['Roll-up','Pilates','Mat',['rect','oblique'],['ta','iliop'],'front','Lie supine with legs extended or knees bent.','Articulate toward sitting with control, then lower slowly.','Avoid momentum and breathe through the movement.','Use a half roll-back with knees bent.'],
+ ['Shoulder bridge','Pilates','Mat',['glmax','hamHip'],['rect','oblique','ta','mult'],'back','Lie supine, knees bent, feet hip-width apart.','Lift the hips bridge-style, then lower with controlled movement.','Keep weight on shoulders and feet, not the neck.','Use a small hip lift with both feet planted.'],
+ ['Clamshell','Pilates','Mat / miniband',['glmed','hipER'],['glmax','oblique'],'back','Lie on your side with hips and knees comfortably bent, feet together.','Open the top knee without rolling your pelvis backward.','Keep the hips stacked and move slowly.','Use no band and a small opening.'],
+ ['Side-lying leg lift','Pilates','Mat',['glmed','glmin'],['tfl','oblique','ql'],'side','Lie on one side with the top leg long and pelvis stacked.','Lift the top leg a comfortable amount; lower slowly.','Avoid rolling backward or hiking the hip.','Bend the bottom knee for support.'],
+ ['Swimming','Pilates','Mat',['spinal','glmax'],['hamHip','rearD','trapM','mult'],'back','Lie prone with arms and legs comfortably lengthened.','Alternate opposite arm and leg lifts in small controlled motions.','Keep the neck long and avoid forcing spinal extension.','Lift only one limb at a time or use quadruped bird dog.'],
+ ['Side plank','Pilates','Mat',['oblique','ql','glmed'],['ta','rect','serr','latD','glmin'],'side','Stack or stagger feet and place elbow beneath shoulder.','Lift the hips and maintain a steady side-facing line.','Keep the supporting shoulder stable and continue breathing.','Bend the bottom knee and shorten the lever.'],
+ ['Chair pose · Utkatasana','Yoga','Mat',['quad','glmax'],['addMag','spinal','rect','oblique','antD','trapL','serr'],'front','Stand with feet together or hip-width apart and reach arms comfortably.','Sit back into a sustainable bent-knee position; breathe steadily.','Keep weight grounded and ribs controlled.','Hands at heart or practice a shallow chair position.'],
+ ['Warrior I · Virabhadrasana I','Yoga','Mat',['quad','glmax'],['glmed','add','oblique','spinal','antD','serr'],'front','Step one foot back and bend the front knee as comfortable.','Maintain a grounded stance while lengthening upward.','Adjust stance width and foot direction to suit the hips.','Use a shorter stance or hands on hips.','The back-leg hip flexors and calf may lengthen; the map shows active roles, not stretch intensity.'],
+ ['Warrior II · Virabhadrasana II','Yoga','Mat',['quad','glmax','glmed','latD'],['add','oblique','spinal','ankle','cuff'],'front','Take a wide stance with the front foot turned out; arms comfortably extended.','Bend the front knee and maintain steady support through both feet.','Keep the front knee tracking with the toes and shoulders relaxed.','Use a shorter stance or sit on a sturdy chair.','Inner thigh and back-leg tissues may lengthen depending on stance.'],
+ ['Tree pose · Vrksasana','Yoga','Mat / wall',['glmed','glmin','ankle'],['glmax','quad','oblique','ta','hipER'],'front','Balance on one standing leg; place other foot at calf or inner thigh.','Lengthen upright and maintain steady balance.','Avoid pressing the raised foot against the knee joint.','Use a wall and keep the lifted toes on the floor.'],
+ ['Bridge pose · Setu Bandha','Yoga','Mat',['glmax','hamHip'],['spinal','addMag','rect','oblique'],'back','Lie on your back with knees bent and feet grounded.','Press through the feet and lift hips to a comfortable height.','Keep weight away from the neck; breathe comfortably.','Use a smaller lift or supported bridge with a block under the sacrum.','The front of the hips and chest may lengthen.'],
+ ['Boat pose · Navasana','Yoga','Mat',['rect','oblique','iliop'],['ta','quad','spinal'],'front','Sit and tip back onto the sitting bones, with knees bent initially.','Lift the feet as able while keeping the torso long.','Avoid holding the breath or forcing straight legs.','Hold behind the thighs or keep one or both toes down.'],
+ ['Downward-facing dog · Adho Mukha Svanasana','Yoga','Mat',['serr','antD','tri','quad'],['trapU','trapL','cuff','rect','ta'],'front','Start on hands and knees with hands secure.','Press hips up and back, maintaining a long spine.','Bend knees if needed; let shoulder blades rotate naturally.','Practice with hands on a wall or bench.','Calves, hamstrings and shoulder tissues may lengthen; flexibility differs by individual.'],
+ ['Low cobra · Bhujangasana','Yoga','Mat',['spinal','mult'],['glmax','trapM','tri'],'back','Lie prone, hands beneath or near shoulders, legs supported.','Lift the chest a small comfortable amount using back muscles; use light hand support.','Keep neck long and elbows soft; avoid forcing height.','Rest forehead down or lift only a little.','The front of the torso may lengthen.'],
+ ['Locust pose · Salabhasana','Yoga','Mat',['spinal','glmax'],['hamHip','rearD','trapM','mult'],'back','Lie prone with arms alongside your body and legs comfortably long.','Lift chest and/or legs a small amount, then lower with control.','Create length rather than maximum height.','Lift chest only or alternate one leg.'],
+ ['High plank · Phalakasana','Yoga','Mat',['rect','oblique','ta','serr'],['pec','tri','antD','quad','glmax','mult'],'front','Start with hands under shoulders and legs extended.','Hold a steady body line while pressing the floor away.','Maintain a stable trunk and relaxed breathing.','Use knees down or hands elevated.']
+].map((a,i)=>({id:'ex'+i,name:a[0],category:a[1],equipment:a[2],primary:a[3],secondary:a[4],view:a[5],setup:a[6],movement:a[7],cue:a[8],modify:a[9],lengthened:a[10]||''}));
+ROLE_GROUPS.supraspinatus=['Supraspinatus',/supraspinatus/];
+
+let structures=[],selected=null,selectedGroup=null,viewer=null;
+let mode='exercise',category='All',selectedExercise=EXERCISES[0],inspectedStructure=null;
+function roleOf(name,ex=selectedExercise){
+ if(!ex)return null;const n=normalize(name);
+ if(ex.primary.some(k=>ROLE_GROUPS[k][1].test(n)))return 'primary';
+ if(ex.secondary.some(k=>ROLE_GROUPS[k][1].test(n)))return 'secondary';
+ return null;
+}
+function roleLabels(keys){return keys.map(k=>ROLE_GROUPS[k][0])}
+function paintRoleList(id,keys){const region=$(id);region.replaceChildren();for(const key of keys){const item=document.createElement('span');item.textContent=ROLE_GROUPS[key][0];region.append(item)}if(!keys.length){const item=document.createElement('span');item.textContent='No additional main supporting group listed';region.append(item)}}
+function renderExercise(ex,rotate=true){
+ selectedExercise=ex;inspectedStructure=null;$('structureReadout').hidden=true;$('exerciseDetail').hidden=!ex;
+ if(!ex){viewer?.highlight();return}
+ $('exerciseCategory').textContent=ex.category;
+ $('exerciseName').textContent=ex.name;
+ $('exerciseEquipment').textContent=ex.equipment;
+ paintRoleList('primaryList',ex.primary);paintRoleList('secondaryList',ex.secondary);
+ $('exerciseSetup').textContent=ex.setup;$('exerciseMovement').textContent=ex.movement;$('exerciseCue').textContent=ex.cue;$('exerciseModify').textContent=ex.modify;
+ $('exerciseLengthened').hidden=!ex.lengthened;$('exerciseLengthened').textContent=ex.lengthened;
+ $('exercisePick').value=ex.id;
+ // A fresh exercise restores relevant layers and a full context; isolate remains under the user's control.
+ $('surface').checked=true;$('deep').checked=true;$('bones').checked=true;
+ if(mode==='exercise'){viewer?.highlight();if(rotate) viewer?.bestView(ex.view)}
+}
+function filterExercises(){
+ const q=normalize($('exerciseQuery').value).trim();
+ const opts=EXERCISES.filter(e=>(category==='All'||e.category===category)&&(!q||q.split(' ').every(w=>normalize([e.name,e.category,e.equipment,...roleLabels(e.primary),...roleLabels(e.secondary)].join(' ')).includes(w))));
+ const pick=$('exercisePick');pick.replaceChildren();
+ for(const e of opts)pick.append(new Option(e.name+' · '+e.category,e.id));
+ $('exerciseCount').textContent=opts.length+' '+(opts.length===1?'exercise':'exercises')+' · '+EXERCISES.length+' total';
+ if(!opts.length){pick.append(new Option('No matching exercises',''));pick.disabled=true;renderExercise(null,false)}
+ else{pick.disabled=false;const current=opts.find(e=>e.id===selectedExercise?.id);const e=current||opts[0];renderExercise(e,!current)}
+}
+function setMode(next){
+ mode=next;$('exercisePane').hidden=next!=='exercise';$('anatomyPane').hidden=next!=='anatomy';$('activationLegend').hidden=next!=='exercise';
+ $('exerciseTab').setAttribute('aria-selected',String(next==='exercise'));$('anatomyTab').setAttribute('aria-selected',String(next==='anatomy'));$('isolate').checked=false;
+ if(next==='exercise'){selected=null;selectedGroup=null;renderExercise(selectedExercise||EXERCISES[0],false)}
+ else{show(null)}
+ viewer?.highlight();
+}
+function inspect(s){
+ if(mode==='anatomy'){show(groupFor(s.name),s);return}
+ inspectedStructure=s;$('structureReadout').hidden=false;$('structureName').textContent=s.name;
+ const r=roleOf(s.name);$('structureRole').textContent=r==='primary'?'Primary / main target in this movement.':r==='secondary'?'Supporting / stabilizing role in this movement.':'Not one of the highlighted target groups.';
+}
+$('exerciseTab').onclick=()=>setMode('exercise');$('anatomyTab').onclick=()=>setMode('anatomy');
+for(const b of document.querySelectorAll('[data-cat]'))b.onclick=()=>{category=b.dataset.cat;for(const x of document.querySelectorAll('[data-cat]'))x.setAttribute('aria-pressed',String(x===b));filterExercises()};
+$('exerciseQuery').addEventListener('input',filterExercises);
+$('exercisePick').addEventListener('change',e=>renderExercise(EXERCISES.find(x=>x.id===e.target.value)||null));
+$('bestView').onclick=()=>{if(selectedExercise) viewer?.bestView(selectedExercise.view)};
+$('structureAnatomy').onclick=()=>{const s=inspectedStructure;if(!s)return;setMode('anatomy');show(groupFor(s.name),s)};
+filterExercises();
+
+function list(){
+ const q=normalize($('query').value);
+ const opts=[...Object.keys(data).sort().filter(k=>!q||normalize(k+' '+data[k][0]).includes(q)).map(k=>({value:'g:'+k,label:k+' — guide'})),...structures.filter(s=>!q||normalize(s.name+' '+s.layer+' '+(groupFor(s.name)||'')).includes(q)).sort((a,b)=>a.name.localeCompare(b.name)).map(s=>({value:'s:'+s.id,label:s.name}))];
+ const pick=$('pick'),old=pick.value;pick.replaceChildren(new Option(opts.length?'Choose a result…':'No matching structures',''));
+ for(const o of opts)pick.append(new Option(o.label,o.value));
+ if(opts.some(o=>o.value===old))pick.value=old;
+}
+function facts(rows){const dl=$('facts');dl.replaceChildren();for(const [k,v] of rows){const wrap=document.createElement('div');wrap.className='fact';const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;wrap.append(dt,dd);dl.append(wrap)}}
+function show(group,structure){
+ selected=structure||null;selectedGroup=group||null;
+ if(structure){const layer=normalize(structure.layer);$(layer.includes('deep')?'deep':layer.includes('skeleton')?'bones':'surface').checked=true}else if(group){$('surface').checked=true;$('deep').checked=true}
+ const a=data[group];$('region').textContent=structure?structure.layer.replace(/\b\w/g,c=>c.toUpperCase()):a?a[0]:'Muscle explorer';
+ $('name').textContent=structure?structure.name:group||'Select a structure';
+ $('sub').textContent=structure?(a?'Fitness guide: '+group:'Individual anatomical structure · '+(structure.side||'midline')):a?'Fitness-target guide · both sides':'Tap the 3D body or choose a muscle from the list to see its guide.';
+ if(a){facts([['Location',a[0]],['Function',a[1]],['Origin (simplified)',attachments[group][0]],['Insertion (simplified)',attachments[group][1]],['Strengthening',a[2]],['Stretch',a[3]]]);$('cue').hidden=false;$('cueText').textContent=a[4]}
+ else{facts(structure?[['Layer',structure.layer],['Side',structure.side||'Midline / unspecified'],['Exercise guide','Not yet available for this specific structure.']]:[]);$('cue').hidden=true}
+ if(structure){$('query').value='';list();$('pick').value='s:'+structure.id}
+ else if(group){$('query').value='';list();$('pick').value='g:'+group}
+ else{$('query').value='';list();$('pick').value='';$('isolate').checked=false}
+ viewer?.highlight();
+}
+$('query').addEventListener('input',list);
+$('pick').addEventListener('change',e=>{let val=e.target.value;if(val.startsWith('g:'))show(val.slice(2));else if(val.startsWith('s:')){const s=structures.find(x=>x.id===val.slice(2));if(s)inspect(s)}});
+$('clear').addEventListener('click',()=>show(null));
+list();
+</script>
+<script type="module">
+const MODEL_URLS=['./ecorche.meshopt.glb','https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.meshopt.glb','https://cdn.jsdelivr.net/gh/Charleeh/ecorche@main/model/ecorche.meshopt.glb','https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.glb'];
+const fail=(title,message)=>{$('overlay').classList.remove('hidden');$('loadTitle').textContent=title;$('loadMessage').textContent=message;$('progress').style.display='none';$('status').textContent=title};
+let localLoader=null;$('local').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!localLoader){fail('3D viewer unavailable','Reload with internet access to initialize the viewer first.');return}await localLoader(f)});
+try{
+ const [THREE,{OrbitControls},{GLTFLoader},{MeshoptDecoder}]=await Promise.all([import('three'),import('three/addons/controls/OrbitControls.js'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/libs/meshopt_decoder.module.js')]);
+ const host=$('canvas'),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.01,100),renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+ host.append(renderer.domElement);renderer.domElement.tabIndex=0;
+ const control=new OrbitControls(camera,renderer.domElement);control.enableDamping=true;control.dampingFactor=.12;control.enablePan=true;control.minDistance=.22;control.maxDistance=9;
+ scene.add(new THREE.HemisphereLight(0xfff5ea,0x77938b,2.3));
+ const key=new THREE.DirectionalLight(0xfff3df,3.1);key.position.set(3,5,5);scene.add(key);
+ const fill=new THREE.DirectionalLight(0xd6f1ff,1.4);fill.position.set(-4,2,-3);scene.add(fill);
+ const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+ const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
+ let model=null,homeCenter=new THREE.Vector3(0,1,0),homeDistance=4;
+ const originalMat=new Map(),activeMat=new THREE.MeshStandardMaterial({color:0x75ded1,roughness:.57,metalness:.03,emissive:0x175b52,emissiveIntensity:.34});
+ const primaryMat=new THREE.MeshStandardMaterial({color:0xffbe69,roughness:.61,emissive:0x643117,emissiveIntensity:.2});
+ const secondaryMat=new THREE.MeshStandardMaterial({color:0x5dcfc1,roughness:.57,emissive:0x165f58,emissiveIntensity:.22});
+ const mutedMat=new THREE.MeshStandardMaterial({color:0x7c8d87,roughness:.8,transparent:true,opacity:.22,depthWrite:false,side:THREE.FrontSide});
+ const mutedBone=new THREE.MeshStandardMaterial({color:0xd5d4c9,roughness:.85,transparent:true,opacity:.19,depthWrite:false,side:THREE.FrontSide});
+
+ const matches=(s)=>mode==='exercise'?Boolean(roleOf(s.name)):selected?selected.id===s.id:selectedGroup?patterns[selectedGroup].test(normalize(s.name)):false;
+ function visible(s){const layer=normalize(s.layer);const permitted=layer.includes('deep')?$('deep').checked:layer.includes('skeleton')?$('bones').checked:$('surface').checked;return permitted&&(!$('isolate').checked||(mode==='exercise'?!selectedExercise:(!selected&&!selectedGroup))||matches(s))}
+ function highlight(){
+ const any=structures.some(matches);
+ if(mode==='anatomy'&&selectedGroup&&!selected&&!any){$('status').textContent='Guide selected · no separate matching mesh';$('isolate').checked=false}
+ else if(structures.length){const count=mode==='exercise'&&selectedExercise?structures.filter(s=>matches(s)&&visible(s)).length:null;$('status').textContent=count===null?structures.length+' selectable structures':count+' visible highlights'}
+ for(const s of structures){s.mesh.visible=visible(s);
+  if(mode==='exercise'&&selectedExercise){
+   const role=roleOf(s.name);s.mesh.material=role==='primary'?primaryMat:role==='secondary'?secondaryMat:normalize(s.layer).includes('skeleton')?mutedBone:mutedMat;
+   s.mesh.renderOrder=role?0:1;
+  }else{s.mesh.material=matches(s)?activeMat:originalMat.get(s.mesh);s.mesh.renderOrder=0}
+ }
+ }
+ viewer={highlight,bestView:(v)=>{if(v==='back')orient(0,-1);else if(v==='side')orient(1,0);else orient(0,1)}};
+
+ function orient(x,z){camera.position.copy(homeCenter).add(new THREE.Vector3(x*homeDistance,0,z*homeDistance));control.target.copy(homeCenter);control.update()}
+ function home(){orient(0,1)}
+ function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ new ResizeObserver(resize).observe(host);resize();
+ $('front').onclick=()=>orient(0,1);$('back').onclick=()=>orient(0,-1);$('side').onclick=()=>orient(1,0);
+ $('plus').onclick=()=>zoom(.8);$('minus').onclick=()=>zoom(1.25);$('reset').onclick=()=>{$('surface').checked=$('deep').checked=$('bones').checked=true;if(mode==='exercise'){selected=null;selectedGroup=null;renderExercise(selectedExercise,false)}else show(null);home()};
+ function zoom(f){const dir=camera.position.clone().sub(control.target);const len=THREE.MathUtils.clamp(dir.length()*f,control.minDistance,control.maxDistance);camera.position.copy(control.target).add(dir.normalize().multiplyScalar(len));control.update()}
+ for(const id of ['surface','deep','bones','isolate'])$(id).addEventListener('change',highlight);
+ let down=null;renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,time:Date.now(),id:e.pointerId}});renderer.domElement.addEventListener('pointerup',e=>{if(!down||down.id!==e.pointerId||Math.hypot(e.clientX-down.x,e.clientY-down.y)>7||Date.now()-down.time>500){down=null;return}down=null;const b=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(structures.filter(s=>s.mesh.visible).map(s=>s.mesh),false);if(hits.length){const chosen=mode==='exercise'?hits.find(h=>structures.some(x=>x.mesh===h.object&&matches(x)))||hits[0]:hits[0];const s=structures.find(x=>x.mesh===chosen.object);if(s)inspect(s)}});
+ function put(gltf){
+  if(model){scene.remove(model);model.traverse(o=>{if(o.isMesh)o.geometry?.dispose()})}
+  model=gltf.scene;scene.add(model);structures=[];originalMat.clear();
+  model.traverse(o=>{if(!o.isMesh)return;let Meta=o;while(Meta&&!Meta.userData?.layer&&Meta!==model)Meta=Meta.parent;const d=Meta?.userData||{};let name=d.name||o.userData.name||o.name||'Unnamed structure';let layer=d.layer||o.userData.layer||'Muscles';let side=d.side||(/^left/i.test(name)?'left':/^right/i.test(name)?'right':'');const s={id:String(structures.length),name,layer,side,mesh:o};structures.push(s);originalMat.set(o,o.material)});
+  if(!structures.length)throw new Error('The model contains no meshes');
+  const box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3());homeCenter=box.getCenter(new THREE.Vector3());homeDistance=Math.max(size.y,size.x/Math.max(.55,camera.aspect))*.61/Math.tan(THREE.MathUtils.degToRad(camera.fov/2));control.minDistance=Math.max(.1,size.y*.075);control.maxDistance=homeDistance*3;camera.near=Math.max(.001,size.y*.002);camera.far=homeDistance*10;camera.updateProjectionMatrix();
+  list();if(mode==='exercise'){renderExercise(selectedExercise,false)}else show(null);home();if(mode==='exercise'&&selectedExercise)viewer.bestView(selectedExercise.view);$('bestView').disabled=false;$('overlay').classList.add('hidden');highlight();
+ }
+ localLoader=async file=>{try{$('status').textContent='Opening local model…';const result=await loader.parseAsync(await file.arrayBuffer(),'');put(result)}catch(e){fail('Unable to open model','Choose the Écorché GLB file from its official repository.');console.error(e)}};
+ function tick(){requestAnimationFrame(tick);control.update();renderer.render(scene,camera)}home();tick();
+ let ok=false;
+ for(const url of MODEL_URLS){try{const m=await loader.loadAsync(url);put(m);ok=true;break}catch(e){console.warn('Model endpoint unavailable',url,e)}}
+ if(!ok)fail('Model could not load','Download the GLB from the Écorché repository, then tap “Open a downloaded GLB model” below the guide.');
+}catch(e){console.error(e);fail('3D viewer unavailable','The 3D renderer needs WebGL and an internet connection. Try Chrome or Safari on a device with graphics acceleration. Exercise and anatomy guides remain available.')}
+</script>
+</body>
+</html>
