@@ -1,0 +1,17 @@
+{
+  "id": "./muscle-atlas-home.html",
+  "name": "Muscle Atlas",
+  "short_name": "Muscle Atlas",
+  "description": "Anatomy, exercise library and teaching tools.",
+  "lang": "en",
+  "start_url": "./muscle-atlas-home.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f7f3",
+  "theme_color": "#176b59",
+  "icons": [
+    {"src":"./muscle-atlas-icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./muscle-atlas-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176b59">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Muscle Atlas">
+<link rel="manifest" href="./muscle-atlas.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./muscle-atlas-icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./muscle-atlas-icon-192.png">
+<title>Muscle Atlas · Home</title>
+<style>
+:root{color-scheme:light;--bg:#f3f7f3;--paper:#fff;--ink:#193c34;--muted:#60756b;--green:#176b59;--green2:#e7f3eb;--line:#dce7dd;--shadow:0 3px 14px #163f2d0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}button{font:inherit;color:var(--ink);cursor:pointer;border:1px solid #bdd4c3;border-radius:10px;background:white;padding:10px 13px;min-height:44px;font-weight:650}button:hover{background:#eaf4eb}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #85c5aa;outline-offset:3px}a{color:var(--green);font-weight:650;text-decoration:none}a:hover{text-decoration:underline}[hidden]{display:none!important}.header{border-bottom:1px solid var(--line);background:#fff;padding-top:env(safe-area-inset-top)}.headInner{max-width:1120px;margin:auto;padding:13px max(20px,env(safe-area-inset-right)) 13px max(20px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:11px}.brand img{width:44px;height:44px;border-radius:12px;display:block}.brand h1{letter-spacing:-.045em;font-size:21px;line-height:1.15;margin:0}.brand p{font-size:12px;color:var(--muted);margin:3px 0 0}.connection{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}.connection::before{content:'';width:8px;height:8px;background:#228267;border-radius:50%}.connection.offline::before{background:#b76824}.shell{max-width:1120px;padding:24px max(20px,env(safe-area-inset-right)) calc(26px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));margin:auto}.hero{position:relative;display:flex;gap:15px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:23px;border-radius:18px;background:linear-gradient(120deg,#164d40,#1d765b);color:white;box-shadow:var(--shadow);margin-bottom:23px}.hero h2{margin:0 0 7px;letter-spacing:-.04em;font-size:clamp(26px,4vw,37px);line-height:1.1}.hero p{color:#e0f3e7;margin:0;max-width:560px;font-size:14px}.hero .install{color:var(--green);background:#fff;border-color:#fff;min-width:140px}.hero .install:hover{background:#e7f3eb}.section{margin:0 0 22px}.sectionHead{display:flex;gap:10px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;margin:0 0 10px}.sectionHead h3{font-size:19px;margin:0;letter-spacing:-.02em}.sectionHead span{font-size:12px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cards.teach{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);background:white;border-radius:13px;padding:15px;box-shadow:var(--shadow);color:var(--ink);text-decoration:none;min-height:112px;min-width:0}.tile:hover{background:#f9fcf9;border-color:#b6cfbd;text-decoration:none}.tileTag{display:grid;place-items:center;flex:none;width:41px;height:41px;border-radius:11px;background:var(--green2);color:var(--green);font-size:13px;font-weight:850;letter-spacing:-.03em}.tileTag.blue{background:#e5eff3;color:#2d6276}.tileTag.amber{background:#f6efdf;color:#8a6025}.tileCopy{min-width:0;flex:1}.tileCopy h4{font-size:17px;font-weight:750;margin:0 0 4px;line-height:1.25;letter-spacing:-.018em}.tileCopy p{font-weight:450;font-size:13px;color:var(--muted);margin:0;line-height:1.4}.tileArrow{margin-left:auto;line-height:1.4;color:var(--green);font-size:20px;font-weight:500}.offlineTile{opacity:.7}.support{background:white;border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin:16px 0 0;box-shadow:var(--shadow)}.support h3{margin:0 0 7px;font-size:17px;letter-spacing:-.015em}.support p{font-size:13px;color:var(--muted);margin:6px 0;line-height:1.5}.support ol{margin:8px 0 8px 20px;padding:0;color:var(--ink);font-size:14px}.support ol li{margin:5px 0}.support summary{cursor:pointer;font-size:15px;font-weight:750;color:var(--green)}.support summary+div{margin-top:8px}.support .row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.support .row button{font-size:12px}.status{color:var(--muted);font-size:13px;min-height:1.4em}.foot{font-size:12px;color:var(--muted);margin-top:19px}.foot a{font-size:12px}
+@media(max-width:720px){.shell{padding:16px max(12px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}.headInner{padding:10px max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left))}.brand img{width:40px;height:40px}.hero{padding:18px;margin-bottom:18px;border-radius:15px}.cards{grid-template-columns:1fr}.cards.teach{grid-template-columns:1fr 1fr}.tile{min-height:0;padding:13px;gap:10px}.tileTag{width:38px;height:38px}.tileCopy h4{font-size:16px}.tileCopy p{font-size:12px}.tileArrow{font-size:18px}.cards.teach .tile{display:block;position:relative;padding:13px 11px}.cards.teach .tileTag{margin-bottom:8px}.cards.teach .tileArrow{position:absolute;top:12px;right:11px}.section{margin-bottom:18px}.support{padding:13px}}
+</style>
+</head>
+<body>
+<header class="header"><div class="headInner"><div class="brand"><img src="./muscle-atlas-icon-192.png" width="44" height="44" alt=""><div><h1>Muscle Atlas</h1><p>Anatomy &amp; class planning</p></div></div><div id="connection" class="connection" role="status">Checking connection…</div></div></header>
+<main class="shell">
+<section class="hero"><div><h2>Your movement studio</h2><p>Explore anatomy, plan your classes and record your own training, all in one place.</p></div><button id="installButton" class="install">Install app</button></section>
+<section class="section" aria-labelledby="exploreHeading"><div class="sectionHead"><h3 id="exploreHeading">Learn &amp; explore</h3><span>Internet needed for 3D models</span></div>
+<div class="cards">
+<a class="tile" href="./muscle-atlas-3d.html" data-online="true"><div class="tileTag">3D</div><div class="tileCopy"><h4>3D Explorer</h4><p>Rotate the anatomical model and explore muscle groups.</p></div><span class="tileArrow" aria-hidden="true">›</span></a>
+<a class="tile" href="./muscle-atlas-exercises.html" data-online="true"><div class="tileTag blue">EX</div><div class="tileCopy"><h4>Exercise Lab</h4><p>129 strength, Pilates and yoga exercises with muscle highlights.</p></div><span class="tileArrow" aria-hidden="true">›</span></a>
+<a class="tile" href="./muscle-atlas-motion.html" data-online="true"><div class="tileTag amber">MO</div><div class="tileCopy"><h4>Motion Studio</h4><p>Explore animated exercises and movement anatomy.</p></div><span class="tileArrow" aria-hidden="true">›</span></a>
+</div></section>
+<section class="section" aria-labelledby="teachHeading"><div class="sectionHead"><h3 id="teachHeading">Plan, teach &amp; train</h3><span>Available offline after setup</span></div>
+<div class="cards teach">
+<a class="tile" href="./muscle-atlas-planner.html"><div class="tileTag">PL</div><div class="tileCopy"><h4>Plan Studio</h4><p>Build timed class plans and personal workouts.</p></div><span class="tileArrow" aria-hidden="true">›</span></a>
+<a class="tile" href="./muscle-atlas-timer.html"><div class="tileTag amber">TI</div><div class="tileCopy"><h4>Live Class Timer</h4><p>Run class intervals, cues and countdowns.</p></div><span class="tileArrow" aria-hidden="true">›</span></a>
+<a class="tile" href="./muscle-atlas-tracker.html"><div class="tileTag blue">TR</div><div class="tileCopy"><h4>Training Log</h4><p>Track completed sets, workout history and progress.</p></div><span class="tileArrow" aria-hidden="true">›</span></a>
+<a class="tile" href="./muscle-atlas-mobility.html"><div class="tileTag">MB</div><div class="tileCopy"><h4>Mobility Studio</h4><p>53 stretches and mobility movements with a routine builder.</p></div><span class="tileArrow" aria-hidden="true">›</span></a>
+</div></section>
+<section class="support" id="installHelp"><details id="installSteps"><summary>Install on your phone or computer</summary><div><p><strong>iPhone / iPad (Safari)</strong></p><ol><li>Open this home page in Safari.</li><li>Open the Share menu and choose <strong>Add to Home Screen</strong>.</li><li>Enable <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.</li></ol><p><strong>Android / desktop:</strong> Choose Install app or Add to Home Screen from your browser menu, if supported.</p><p>Your app icon opens this home page. Installation does not require an App Store account.</p></div></details></section>
+<section class="support" aria-labelledby="offlineHeading"><div class="row"><h3 id="offlineHeading">Offline access &amp; updates</h3><button id="refreshButton">Check for updates</button></div><p id="offlineStatus" class="status" role="status" aria-live="polite">Preparing offline access…</p><p>Plan Studio, Live Class Timer, Training Log and Mobility Studio can work offline after setup. The three 3D tools need an internet connection. Voice alerts depend on your device and available voices.</p><p>Updates are fetched when online; there's no need to reinstall for normal content updates. Saved plans are not erased by an app update.</p><p><strong>Keep a backup:</strong> saved plans, training logs and routines are local to your browser or installed app. iPhone web apps and Safari can have separate storage. Export backups from the original browser and import them in the installed app if needed.</p></section>
+<footer class="foot"><a href="./index.html" target="_blank" rel="noopener">Original 2D Atlas</a> · Educational movement reference</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let deferredPrompt=null, registration=null;
+const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function setConnection(){const online=navigator.onLine!==false;$('connection').textContent=online?'Online':'Offline';$('connection').classList.toggle('offline',!online);for(const a of document.querySelectorAll('[data-online]')){a.classList.toggle('offlineTile',!online)}}
+function showInstall(){if(standalone()){$('installButton').hidden=true;$('installHelp').hidden=true}else{$('installButton').hidden=false}}
+setConnection();showInstall();
+window.addEventListener('online',setConnection);window.addEventListener('offline',setConnection);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;showInstall()});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;$('installButton').hidden=true;$('installHelp').hidden=true});
+$('installButton').addEventListener('click',async()=>{if(deferredPrompt){const prompt=deferredPrompt;deferredPrompt=null;try{await prompt.prompt();await prompt.userChoice}catch{}showInstall()}else{$('installSteps').open=true;$('installHelp').scrollIntoView({behavior:'smooth',block:'start'})}});
+async function updateOffline(){
+ if(!('serviceWorker' in navigator)||!window.isSecureContext){$('offlineStatus').textContent='Offline access is not supported in this browser or local file preview. Open the HTTPS web app.';return}
+ try{
+  registration=await navigator.serviceWorker.register('./muscle-atlas-sw.js',{scope:'./',updateViaCache:'none'});
+  if(registration.active){$('offlineStatus').textContent='Offline access is ready for the four text-based tools.'}
+  else{$('offlineStatus').textContent='Downloading offline tools. Keep this page open until ready.'}
+  navigator.serviceWorker.ready.then(()=>{$('offlineStatus').textContent='Offline access is ready for the four text-based tools.'}).catch(()=>{});
+  registration.addEventListener('updatefound',()=>{const installing=registration.installing;if(installing)installing.addEventListener('statechange',()=>{if(installing.state==='redundant'&&!registration.active)$('offlineStatus').textContent='Offline setup could not complete. Open again while online.'})});
+ }catch{$('offlineStatus').textContent='Offline setup could not complete. Open again while online.'}
+}
+$('refreshButton').addEventListener('click',async()=>{if(navigator.onLine===false){$('offlineStatus').textContent='You are offline. Reconnect to check for updates.';return}$('offlineStatus').textContent='Checking for updates…';try{if(registration)await registration.update()}catch{}window.location.reload()});
+updateOffline();
+</script></body></html>
