@@ -4,7 +4,7 @@
 <style>
 :root{color-scheme:light;--ink:#193c34;--muted:#63776e;--paper:#eef4ef;--panel:#fff;--line:#dce6de;--accent:#176b59;--accent-strong:#115544;--accent-bg:#e3f0e9;--shadow:0 3px 15px #153a3010;--danger:#a74739;--stage:#123c33;--stage-accent:#8ce6b8}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);font-weight:650;color:var(--ink);border-radius:10px;background:#fff;padding:10px 13px;line-height:1.2;min-height:40px}button:hover{border-color:#9bbcae;background:#f4faf5}button:disabled{opacity:.43;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #84c4a5;outline-offset:2px}button.primary{color:#fff;background:var(--accent);border-color:var(--accent)}button.primary:hover{background:var(--accent-strong)}button.ghost{border-color:transparent;color:var(--accent);background:transparent}button.ghost:hover{background:var(--accent-bg)}label,.fieldLabel{display:block;font-size:12px;font-weight:700;color:var(--muted)}label>input,label>select,label>textarea{margin-top:5px}input,select,textarea{width:100%;min-width:0;line-height:1.35;border:1px solid #cbdbd0;border-radius:9px;padding:10px;color:var(--ink);background:#fff}input[type=number]{font-variant-numeric:tabular-nums}input[type=checkbox]{width:auto;accent-color:var(--accent);margin:0}textarea{resize:vertical;min-height:110px}.small{font-size:12px}.muted{color:var(--muted)}.error{color:var(--danger)!important}a{color:var(--accent);font-weight:650;text-decoration:none}a:hover{text-decoration:underline}[hidden]{display:none!important}.siteHeader{background:white;border-bottom:1px solid var(--line)}.headerInner{max-width:1280px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px}.brandMark{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--accent);color:white;font-weight:800;letter-spacing:-.08em}.brand h1{margin:0;font-size:21px;line-height:1.12;letter-spacing:-.035em}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.siteHeader nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.shell{max-width:1280px;margin:auto;padding:23px}.pageTitle{margin:0 0 17px}.pageTitle h2{margin:0;font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.045em}.pageTitle p{margin:5px 0 0;color:var(--muted)}
-.layout{display:grid;grid-template-columns:minmax(285px,350px) minmax(0,1fr);gap:18px;align-items:start}.settings{min-width:0;display:grid;gap:12px}.panel{border:1px solid var(--line);background:#fff;border-radius:15px;box-shadow:var(--shadow);padding:16px;min-width:0}.panel h3{margin:0 0 12px;font-size:17px;letter-spacing:-.025em}.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:11px;background:#eff5f0;margin-bottom:13px}.modes button{min-height:38px;border:0;background:transparent;color:var(--muted);font-size:12px;padding:9px 5px}.modes button[aria-selected=true]{background:#fff;color:var(--accent);box-shadow:0 1px 5px #25462f1c}.presetGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:4px 0 12px}.presetGrid button{min-height:32px;padding:7px 3px;font-size:12px;font-variant-numeric:tabular-nums}.presetGrid button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent);border-color:#b3d3c4}.formGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.formGrid .full{grid-column:1/-1}.quickForm label>textarea{font-size:14px}.loadButton{width:100%;margin-top:12px}.previewTime{line-height:1.4;font-size:12px;color:var(--muted);margin:9px 0 0}.previewTime strong{font-variant-numeric:tabular-nums;color:var(--accent)}.sourceLine{display:flex;gap:7px;align-items:flex-end;margin-bottom:8px}.sourceLine label{flex:1}.sourceLine button{font-size:12px;padding:10px}.planHelp{font-size:12px;color:var(--muted);line-height:1.45;margin:8px 0}.planTitle{font-size:15px;font-weight:750;line-height:1.35;margin:12px 0 2px}.alertSetting{display:flex;align-items:flex-start;gap:8px;line-height:1.4;margin:10px 0}.alertSetting input{margin-top:3px}.alertSetting label{color:var(--ink);font-weight:650;font-size:13px}.alertSetting small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:2px}.alertButtons{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.alertButtons button{font-size:12px}.stageWrap{min-width:0;display:grid;gap:16px}.timerStage{--stage:#153d34;--stage-accent:#98eabd;position:relative;overflow:hidden;color:#f6fff9;background:radial-gradient(circle at 50% 5%,#ffffff0f,transparent 52%),var(--stage);border-radius:20px;box-shadow:0 12px 30px #153c3326;min-height:505px;display:flex;flex-direction:column;padding:23px clamp(18px,3vw,36px) 24px;transition:background-color .2s ease}.timerStage[data-kind=rest]{--stage:#243e5c;--stage-accent:#bbd8ff}.timerStage[data-kind=transition]{--stage:#563a1b;--stage-accent:#ffd391}.timerStage[data-kind=warmup]{--stage:#544022;--stage-accent:#ffdb9a}.timerStage[data-kind=cooldown]{--stage:#3e365b;--stage-accent:#ded1ff}.timerStage[data-kind=done]{--stage:#244c3d;--stage-accent:#b0ebc7}.stageTop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.sessionName{min-width:0;color:#d9ede5;font-size:13px;font-weight:600;white-space:normal;overflow-wrap:anywhere;max-width:76%}.stageTop button{flex:none;color:white;background:#ffffff10;border-color:#ffffff30;font-size:12px;min-height:34px;padding:8px 10px}.stageTop button:hover{background:#ffffff25}.phasePill{align-self:center;margin:25px 0 12px;padding:6px 15px;background:#ffffff18;color:var(--stage-accent);border:1px solid #ffffff30;border-radius:99px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.13em;text-align:center}.timerNumber{font-size:clamp(76px,12.5vw,162px);line-height:1.01;text-align:center;font-weight:780;font-variant-numeric:tabular-nums;letter-spacing:-.07em;margin:0;white-space:nowrap;transform:translateX(-.025em)}.phaseName{text-align:center;font-size:clamp(21px,3.4vw,34px);font-weight:750;line-height:1.14;letter-spacing:-.03em;margin:15px 0 4px;overflow-wrap:anywhere}.phaseCue{font-size:12px;line-height:1.4;color:#e1efe8;text-align:center;max-width:640px;align-self:center;margin:0 0 6px;overflow-wrap:anywhere}.phaseInfo{text-align:center;color:#d4e5dc;font-size:13px;font-variant-numeric:tabular-nums;min-height:20px;margin:2px 0 14px}.progressTrack{height:10px;border-radius:99px;background:#ffffff27;overflow:hidden;margin:12px 0 7px}.progressTrack div{height:100%;background:var(--stage-accent);width:0;border-radius:99px;transition:width .15s linear}.progressMeta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#e2f0e8;font-variant-numeric:tabular-nums}.nextBox{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;background:#ffffff11;border:1px solid #ffffff26;border-radius:12px;margin:17px 0 15px;min-height:64px}.nextBox span{font-size:11px;display:block;font-weight:750;text-transform:uppercase;letter-spacing:.09em;color:#c3d8cf}.nextBox strong{font-size:17px;line-height:1.25;display:block;margin-top:3px;overflow-wrap:anywhere}.nextBox .nextDuration{font-size:21px;font-weight:750;flex:none;font-variant-numeric:tabular-nums;color:white}.transport{display:grid;grid-template-columns:minmax(65px,1fr) minmax(135px,2fr) minmax(65px,1fr);gap:8px}.transport button{min-height:56px;color:white;background:#ffffff14;border-color:#ffffff36;font-size:14px}.transport button:hover{background:#ffffff2b}.transport button.primaryTimer{background:var(--stage-accent);color:#11382c;border:0;font-size:18px;font-weight:800}.transport button.primaryTimer:hover{filter:brightness(1.08)}.underControls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:11px}.underControls button{background:transparent;border-color:#ffffff30;color:#e8f5ef;font-size:12px;min-height:36px}.underControls button:hover{background:#ffffff15}.timerStage:fullscreen{width:100%;height:100%;border-radius:0;max-height:none;min-height:0;justify-content:center;padding:clamp(16px,4vw,50px) clamp(20px,9vw,150px);overflow:auto}.timerStage:fullscreen .timerNumber{font-size:clamp(100px,18vw,250px)}.queuePanel{padding:16px}.queueHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.queueHead h3{margin:0 0 8px}.queueHead span{font-size:12px;color:var(--muted)}.queueList{display:grid;gap:0}.queueItem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid #edf2ec;min-width:0}.queueItem:last-child{border:0}.queueItem .qLabel{display:flex;align-items:center;gap:8px;min-width:0}.qDot{width:9px;height:9px;flex:none;border-radius:50%;background:#26906b}.qDot.rest{background:#749ed1}.qDot.transition,.qDot.warmup{background:#e3ad59}.qDot.cooldown{background:#8d74c1}.queueItem strong{font-size:13px;display:block;line-height:1.25;overflow-wrap:anywhere}.queueItem small{font-size:11px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}.queueItem time{font-weight:750;font-variant-numeric:tabular-nums;font-size:13px;flex:none}.queueEmpty{font-size:13px;color:var(--muted);padding:9px 0}.status{min-height:18px;margin:8px 0 0;font-size:12px;color:var(--accent)}.notice{font-size:12px;line-height:1.45;color:var(--muted);margin:0}.stageStatus{text-align:center;font-size:12px;margin:12px 0 0;color:#d5e7de;min-height:18px}
+.layout{display:grid;grid-template-columns:minmax(285px,350px) minmax(0,1fr);gap:18px;align-items:start}.settings{min-width:0;display:grid;gap:12px}.panel{border:1px solid var(--line);background:#fff;border-radius:15px;box-shadow:var(--shadow);padding:16px;min-width:0}.panel h3{margin:0 0 12px;font-size:17px;letter-spacing:-.025em}.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:11px;background:#eff5f0;margin-bottom:13px}.modes button{min-height:38px;border:0;background:transparent;color:var(--muted);font-size:12px;padding:9px 5px}.modes button[aria-selected=true]{background:#fff;color:var(--accent);box-shadow:0 1px 5px #25462f1c}.presetGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:4px 0 12px}.presetGrid button{min-height:32px;padding:7px 3px;font-size:12px;font-variant-numeric:tabular-nums}.presetGrid button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent);border-color:#b3d3c4}.formGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.formGrid .full{grid-column:1/-1}.quickForm label>textarea{font-size:14px}.loadButton{width:100%;margin-top:12px}.previewTime{line-height:1.4;font-size:12px;color:var(--muted);margin:9px 0 0}.previewTime strong{font-variant-numeric:tabular-nums;color:var(--accent)}.sourceLine{display:flex;gap:7px;align-items:flex-end;margin-bottom:8px}.sourceLine label{flex:1}.sourceLine button{font-size:12px;padding:10px}.planHelp{font-size:12px;color:var(--muted);line-height:1.45;margin:8px 0}.planTitle{font-size:15px;font-weight:750;line-height:1.35;margin:12px 0 2px}.alertSetting{display:flex;align-items:flex-start;gap:8px;line-height:1.4;margin:10px 0}.alertSetting input{margin-top:3px}.alertSetting label{color:var(--ink);font-weight:650;font-size:13px}.alertSetting small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:2px}.alertButtons{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.alertButtons button{font-size:12px}.stageWrap{min-width:0;display:grid;gap:16px}.timerStage{--stage:#153d34;--stage-accent:#98eabd;position:relative;overflow:hidden;color:#f6fff9;background:radial-gradient(circle at 50% 5%,#ffffff0f,transparent 52%),var(--stage);border-radius:20px;box-shadow:0 12px 30px #153c3326;min-height:505px;display:flex;flex-direction:column;padding:23px clamp(18px,3vw,36px) 24px;transition:background-color .2s ease}.timerStage[data-kind=countin]{--stage:#59401c;--stage-accent:#ffdf9c}.timerStage[data-warning=true] .timerNumber{color:var(--stage-accent)}.countdownOptions{margin:10px 0}.countdownOptions select{font-size:13px;padding:9px 6px}.timerStage[data-kind=rest]{--stage:#243e5c;--stage-accent:#bbd8ff}.timerStage[data-kind=transition]{--stage:#563a1b;--stage-accent:#ffd391}.timerStage[data-kind=warmup]{--stage:#544022;--stage-accent:#ffdb9a}.timerStage[data-kind=cooldown]{--stage:#3e365b;--stage-accent:#ded1ff}.timerStage[data-kind=done]{--stage:#244c3d;--stage-accent:#b0ebc7}.stageTop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.sessionName{min-width:0;color:#d9ede5;font-size:13px;font-weight:600;white-space:normal;overflow-wrap:anywhere;max-width:76%}.stageTop button{flex:none;color:white;background:#ffffff10;border-color:#ffffff30;font-size:12px;min-height:34px;padding:8px 10px}.stageTop button:hover{background:#ffffff25}.phasePill{align-self:center;margin:25px 0 12px;padding:6px 15px;background:#ffffff18;color:var(--stage-accent);border:1px solid #ffffff30;border-radius:99px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.13em;text-align:center}.timerNumber{font-size:clamp(76px,12.5vw,162px);line-height:1.01;text-align:center;font-weight:780;font-variant-numeric:tabular-nums;letter-spacing:-.07em;margin:0;white-space:nowrap;transform:translateX(-.025em)}.phaseName{text-align:center;font-size:clamp(21px,3.4vw,34px);font-weight:750;line-height:1.14;letter-spacing:-.03em;margin:15px 0 4px;overflow-wrap:anywhere}.phaseCue{font-size:12px;line-height:1.4;color:#e1efe8;text-align:center;max-width:640px;align-self:center;margin:0 0 6px;overflow-wrap:anywhere}.phaseInfo{text-align:center;color:#d4e5dc;font-size:13px;font-variant-numeric:tabular-nums;min-height:20px;margin:2px 0 14px}.progressTrack{height:10px;border-radius:99px;background:#ffffff27;overflow:hidden;margin:12px 0 7px}.progressTrack div{height:100%;background:var(--stage-accent);width:0;border-radius:99px;transition:width .15s linear}.progressMeta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#e2f0e8;font-variant-numeric:tabular-nums}.nextBox{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;background:#ffffff11;border:1px solid #ffffff26;border-radius:12px;margin:17px 0 15px;min-height:64px}.nextBox span{font-size:11px;display:block;font-weight:750;text-transform:uppercase;letter-spacing:.09em;color:#c3d8cf}.nextBox strong{font-size:17px;line-height:1.25;display:block;margin-top:3px;overflow-wrap:anywhere}.nextBox .nextDuration{font-size:21px;font-weight:750;flex:none;font-variant-numeric:tabular-nums;color:white}.transport{display:grid;grid-template-columns:minmax(65px,1fr) minmax(135px,2fr) minmax(65px,1fr);gap:8px}.transport button{min-height:56px;color:white;background:#ffffff14;border-color:#ffffff36;font-size:14px}.transport button:hover{background:#ffffff2b}.transport button.primaryTimer{background:var(--stage-accent);color:#11382c;border:0;font-size:18px;font-weight:800}.transport button.primaryTimer:hover{filter:brightness(1.08)}.underControls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:11px}.underControls button{background:transparent;border-color:#ffffff30;color:#e8f5ef;font-size:12px;min-height:36px}.underControls button:hover{background:#ffffff15}.timerStage:fullscreen{width:100%;height:100%;border-radius:0;max-height:none;min-height:0;justify-content:center;padding:clamp(16px,4vw,50px) clamp(20px,9vw,150px);overflow:auto}.timerStage:fullscreen .timerNumber{font-size:clamp(100px,18vw,250px)}.queuePanel{padding:16px}.queueHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.queueHead h3{margin:0 0 8px}.queueHead span{font-size:12px;color:var(--muted)}.queueList{display:grid;gap:0}.queueItem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid #edf2ec;min-width:0}.queueItem:last-child{border:0}.queueItem .qLabel{display:flex;align-items:center;gap:8px;min-width:0}.qDot{width:9px;height:9px;flex:none;border-radius:50%;background:#26906b}.qDot.rest{background:#749ed1}.qDot.transition,.qDot.warmup{background:#e3ad59}.qDot.cooldown{background:#8d74c1}.queueItem strong{font-size:13px;display:block;line-height:1.25;overflow-wrap:anywhere}.queueItem small{font-size:11px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}.queueItem time{font-weight:750;font-variant-numeric:tabular-nums;font-size:13px;flex:none}.queueEmpty{font-size:13px;color:var(--muted);padding:9px 0}.status{min-height:18px;margin:8px 0 0;font-size:12px;color:var(--accent)}.notice{font-size:12px;line-height:1.45;color:var(--muted);margin:0}.stageStatus{text-align:center;font-size:12px;margin:12px 0 0;color:#d5e7de;min-height:18px}
 @media(max-width:880px){.layout{grid-template-columns:minmax(245px,310px) minmax(0,1fr);gap:12px}.shell{padding:16px}.timerStage{min-height:480px;padding:20px}.timerNumber{font-size:clamp(70px,11vw,120px)}}@media(max-width:680px){.layout{display:flex;flex-direction:column;gap:14px}.stageWrap,.settings{width:100%}.stageWrap{order:-1}.shell{padding:12px}.headerInner{padding:12px}.siteHeader nav{font-size:12px;gap:12px}.pageTitle{margin:4px 3px 13px}.timerStage{padding:16px;min-height:0}.timerNumber{font-size:clamp(75px,20vw,130px)}.transport button{min-height:56px}.phasePill{margin:19px 0 12px}.phaseName{margin-top:10px}.nextBox{margin:13px 0}.queuePanel{padding:12px}.settings{gap:12px}}@media(max-width:380px){.timerStage{padding:13px}.sessionName{max-width:70%;font-size:12px}.timerNumber{font-size:clamp(62px,19vw,86px)}.phaseName{font-size:22px}.underControls button{padding:8px}.transport button{font-size:12px}.transport button.primaryTimer{font-size:16px}.nextBox strong{font-size:15px}}
 .focusBody{overflow:hidden}.timerStage.focusMode{position:fixed;inset:0;z-index:100;width:100%;height:100dvh;min-height:0;border-radius:0;overflow:auto;justify-content:center;padding:clamp(14px,5vw,40px);box-shadow:none}.timerStage.focusMode .timerNumber{font-size:clamp(70px,19vw,200px)} @media(max-height:550px){.timerStage.focusMode,.timerStage:fullscreen{justify-content:flex-start;padding:10px 16px}.timerStage.focusMode .timerNumber,.timerStage:fullscreen .timerNumber{font-size:clamp(64px,14vh,100px)}.timerStage.focusMode .phasePill,.timerStage:fullscreen .phasePill{margin-top:8px}.timerStage.focusMode .phaseName,.timerStage:fullscreen .phaseName{font-size:22px;margin-top:5px}.timerStage.focusMode .nextBox,.timerStage:fullscreen .nextBox{margin:6px 0;min-height:45px;padding:7px 10px}.timerStage.focusMode .transport button,.timerStage:fullscreen .transport button{min-height:40px}} </style>
 </head>
@@ -33,7 +33,10 @@ Jumping jack</textarea></label>
 <p class="planHelp">Saved plans and the current draft appear when Plan Studio has been opened on this browser. You can also import a backup without changing the original saved plans.</p><a class="small" href="./muscle-atlas-planner.html">Open Plan Studio</a>
 </div><p class="status" role="status" id="setupStatus" aria-live="polite"></p></section>
 <section class="panel"><h3>Alerts &amp; display</h3>
-<div class="alertSetting"><input id="soundToggle" type="checkbox" checked><label for="soundToggle">Sound cues<small>Three-second countdown and phase-change tones</small></label></div>
+<div class="alertSetting"><input id="soundToggle" type="checkbox" checked><label for="soundToggle">Sound cues<small>Countdown and phase-change tones</small></label></div>
+<div class="alertSetting"><input id="countdownVoice" type="checkbox" checked><label for="countdownVoice">Spoken countdown<small>Counts aloud before starting and before each phase ends; says Go and Stop</small></label></div>
+<div class="formGrid countdownOptions"><label>Get-ready countdown<select id="startCountdown"><option value="0">Off</option><option value="3">3 seconds</option><option value="5" selected>5 seconds</option><option value="10">10 seconds</option></select></label><label>End-of-phase countdown<select id="endCountdown"><option value="0">Off</option><option value="3" selected>3 seconds</option><option value="5">5 seconds</option></select></label></div>
+<p class="notice">Get-ready time is extra preparation, not part of your planned class. The end countdown happens inside each work or recovery interval.</p>
 <div class="alertSetting"><input id="voiceToggle" type="checkbox"><label for="voiceToggle">Spoken exercise names<small>Uses your browser's available voice</small></label></div>
 <div class="alertSetting"><input id="wakeToggle" type="checkbox" checked><label for="wakeToggle">Keep screen awake<small>When supported by your browser and device</small></label></div>
 <div class="alertButtons"><button type="button" id="testSound">Test alert</button><button type="button" id="testVoice">Test voice</button></div>
@@ -178,8 +181,16 @@ async function importPlan(file){
   refreshPlans(imported[0].key);setupStatus('Imported '+valid.length+' '+(valid.length===1?'plan':'plans')+(rejected?' ('+rejected+' empty or unsupported)':'')+'. Select and load a plan.');
  }catch(e){setupStatus('Could not import: '+e.message,true)}
 }
-let session=null,index=0,state='ready',remaining=0,deadline=0,lastCount=0,muted=false,ticker=null,audioCtx=null,wakeLock=null,focusMode=false;
+let session=null,index=0,state='ready',remaining=0,deadline=0,lastCount=0,prepLeft=0,prepDeadline=0,prepLast=0,muted=false,ticker=null,audioCtx=null,wakeLock=null,focusMode=false;
 function phase(){return session?.phases[index]||null}
+const isPrep=()=>state==='preparing'||state==='prep-paused';
+const isActive=()=>state==='running'||state==='preparing';
+const isBusy=()=>isActive()||state==='paused'||state==='prep-paused';
+function startSeconds(){const n=Number($('startCountdown').value);return [0,3,5,10].includes(n)?n:5}
+function warnSeconds(){const n=Number($('endCountdown').value);return [0,3,5].includes(n)?n:3}
+const countVoice=()=>!muted&&$('countdownVoice').checked;
+function numberVoice(n){if(countVoice())speak(String(n),true,1.2)}
+function countCue(n){safeSound([680],.07);numberVoice(n)}
 function nextWork(from){return session?.phases.slice(from).find(p=>p.kind==='work'||p.kind==='warmup'||p.kind==='cooldown')||null}
 function titleFor(p,i){if(!p)return 'Session complete';if(p.kind==='rest'||p.kind==='transition'){const future=nextWork(i+1);return p.title+(future?' · then '+future.title:'')}return p.title}
 function safeSound(frequencies=[880],duration=.09){
@@ -193,57 +204,71 @@ async function prepareAudio(){
  try{if(!audioCtx||audioCtx.state==='closed')audioCtx=new C();if(audioCtx.state==='suspended')await audioCtx.resume();return audioCtx.state==='running'}catch{alertStatus('Sound could not start. Try the Test alert button.',true);return false}
 }
 function stopVoice(){try{window.speechSynthesis?.cancel()}catch{}}
-function speak(text,force=false){
+function speak(text,force=false,rate=1.06){
  if(muted||(!force&&!$('voiceToggle').checked)||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
- try{window.speechSynthesis.cancel();const u=new window.SpeechSynthesisUtterance(text.slice(0,180));u.lang='en-CA';u.rate=1.02;window.speechSynthesis.speak(u)}catch{alertStatus('Voice prompts could not start.',true)}
+ try{window.speechSynthesis.cancel();const u=new window.SpeechSynthesisUtterance(text.slice(0,180));u.lang='en-CA';u.rate=rate;window.speechSynthesis.speak(u)}catch{alertStatus('Voice prompts could not start.',true)}
 }
-function announcePhase(p){
- if(!p)return;safeSound(p.kind==='rest'?[520]:p.kind==='transition'?[620,620]:[880,1050],.12);
- if(p.kind==='rest'||p.kind==='transition'){const next=nextWork(index+1);speak(p.title+(next?'. Next, '+next.title:''))}else speak(p.title);
+function announcePhase(p,starting=false,prior=null){
+ if(!p)return;
+ safeSound(p.kind==='rest'?[520]:p.kind==='transition'?[620,620]:[880,1050],.12);
+ const names=$('voiceToggle').checked, counts=countVoice();
+ if(p.kind==='rest'||p.kind==='transition'){
+  const next=nextWork(index+1);
+  if(counts)speak((prior&&['work','warmup','cooldown'].includes(prior.kind)?'Stop. ':'')+(p.kind==='rest'?'Recover.':'Transition.')+(names&&next?' Next, '+next.title:''),true);
+  else if(names)speak(p.title+(next?'. Next, '+next.title:''));
+ }else{
+  const directlyChanged=!starting&&prior&&['work','warmup','cooldown'].includes(prior.kind);
+  if(counts)speak((directlyChanged?'Change. Go.':'Go.')+(names?' '+p.title:''),true);
+  else if(names)speak(p.title);
+ }
 }
 async function requestWake(){
- if(!$('wakeToggle').checked||state!=='running'||!navigator.wakeLock||document.visibilityState!=='visible'||wakeLock)return;
+ if(!$('wakeToggle').checked||!isActive()||!navigator.wakeLock||document.visibilityState!=='visible'||wakeLock)return;
  try{
   const lock=await navigator.wakeLock.request('screen');
-  if(state!=='running'||!$('wakeToggle').checked){await lock.release();return}
+  if(!isActive()||!$('wakeToggle').checked){await lock.release();return}
   wakeLock=lock;lock.addEventListener('release',()=>{if(wakeLock===lock)wakeLock=null});
  }catch{alertStatus('Screen wake lock is unavailable. Keep your screen on manually.')}
 }
 function releaseWake(){const lock=wakeLock;wakeLock=null;if(lock)try{lock.release().catch(()=>{})}catch{}}
-function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify({sound:$('soundToggle').checked,voice:$('voiceToggle').checked,wake:$('wakeToggle').checked}))}catch{}}
+function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify({sound:$('soundToggle').checked,voice:$('voiceToggle').checked,countdownVoice:$('countdownVoice').checked,startCountdown:startSeconds(),endCountdown:warnSeconds(),wake:$('wakeToggle').checked}))}catch{}}
 function setStateStatus(text){$('stageStatus').textContent=text}
 function renderQueue(){
  const list=$('queueList');
  if(!session||state==='done'){$('queueCount').textContent='';list.innerHTML='<div class="queueEmpty">'+(state==='done'?'All phases completed.':'Load a timer to preview phases.')+'</div>';return}
- const upcoming=session.phases.slice(index+1,index+8);const count=session.phases.length-index-1;
+ const offset=isPrep()?index:index+1;const upcoming=session.phases.slice(offset,offset+7);const count=session.phases.length-offset;
  $('queueCount').textContent=count?count+' remaining':'Last phase';
  list.innerHTML=upcoming.length?upcoming.map(p=>'<div class="queueItem"><div class="qLabel"><span class="qDot '+p.kind+'" aria-hidden="true"></span><div><strong>'+esc(p.title)+'</strong><small>'+esc(KINDS[p.kind]+(p.context?' · '+p.context:''))+'</small></div></div><time>'+formatTime(p.seconds)+'</time></div>').join(''):'<div class="queueEmpty">This is the final phase.</div>';
 }
 function renderPhase(){
- const p=phase(),done=state==='done';
+ const p=phase(),done=state==='done',prep=isPrep();
  $('sessionName').textContent=session?.name||'No session loaded';
- $('timerStage').dataset.kind=done?'done':p?.kind||'work';
- $('phaseLabel').textContent=done?'Complete':state==='ready'?'Ready · '+(KINDS[p?.kind]||''):state==='paused'?'Paused · '+(KINDS[p?.kind]||''):KINDS[p?.kind]||'Ready';
- $('phaseName').textContent=done?'Session complete':p?.title||'Choose a session';
- $('phaseInfo').textContent=done?session.phases.length+' phases finished':p?(p.context||'')+(p.estimated?' · estimated set time':'')+(p.after?' · After '+p.after:''):'';
- $('phaseCue').hidden=done||!p?.cue;$('phaseCue').textContent=!done&&p?.cue?'Cue: '+p.cue.slice(0,260):'';
- const next=done?null:session?.phases[index+1];
- $('nextName').textContent=next?titleFor(next,index+1):'Session complete';
+ $('timerStage').dataset.kind=done?'done':prep?'countin':p?.kind||'work';
+ $('phaseName').textContent=done?'Session complete':prep?'Get ready':p?.title||'Choose a session';
+ $('phaseInfo').textContent=done?session.phases.length+' phases finished':prep?'Starting: '+(p?.title||'First exercise'):p?(p.context||'')+(p.estimated?' · estimated set time':'')+(p.after?' · After '+p.after:''):'';
+ $('phaseCue').hidden=done||prep||!p?.cue;$('phaseCue').textContent=!done&&!prep&&p?.cue?'Cue: '+p.cue.slice(0,260):'';
+ const next=done?null:session?.phases[prep?index:index+1];
+ $('nextName').textContent=next?titleFor(next,prep?index:index+1):'Session complete';
  $('nextTime').textContent=next?formatTime(next.seconds):'—';
- $('startPause').textContent=done?'Restart':state==='running'?'Pause':state==='paused'?'Resume':'Start';
+ $('startPause').textContent=done?'Restart':isActive()?'Pause':state==='paused'||state==='prep-paused'?'Resume':'Start';
  $('startPause').disabled=!session;
- $('previous').disabled=!session||index===0&&!done;
- $('next').disabled=!session||done;
+ $('previous').disabled=!session||prep||index===0&&!done;
+ $('next').disabled=!session||done||state==='prep-paused';
+ $('next').textContent=prep?'Skip count-in':'Next ›';
+ $('next').setAttribute('aria-label',prep?'Skip countdown':'Next phase');
  $('resetBtn').disabled=!session;
  renderQueue();
  renderTime();
 }
 function renderTime(){
- const p=phase(),done=state==='done',t=done?0:Math.max(0,remaining)/1000;
+ const p=phase(),done=state==='done',prep=isPrep(),t=done?0:Math.max(0,prep?prepLeft:remaining)/1000;
  const count=formatTime(t);if($('countdown').textContent!==count)$('countdown').textContent=count;
  if($('countdown').getAttribute('aria-label')!=='Time remaining '+count)$('countdown').setAttribute('aria-label','Time remaining '+count);
+ const warning=state==='running'&&warnSeconds()>0&&Math.ceil(t)<=warnSeconds()&&t>0;
+ $('timerStage').dataset.warning=String(warning);
+ $('phaseLabel').textContent=done?'Complete':prep?(state==='prep-paused'?'Paused · Get ready':'Starting in'):state==='ready'?'Ready · '+(KINDS[p?.kind]||''):state==='paused'?'Paused · '+(KINDS[p?.kind]||''):warning?(KINDS[p?.kind]||'Phase')+' ending':KINDS[p?.kind]||'Ready';
  const total=session?.total||0;
- const elapsed=done?total:p?Math.min(total,p.start+Math.max(0,p.seconds-t)):0;
+ const elapsed=done?total:p?Math.min(total,p.start+(prep?0:Math.max(0,p.seconds-t))):0;
  $('elapsed').textContent=formatTime(Math.floor(elapsed))+' elapsed';
  $('totalTime').textContent=formatTime(total)+' total';
  const pct=total?Math.max(0,Math.min(100,elapsed/total*100)):0;
@@ -252,48 +277,78 @@ function renderTime(){
 function stopTicker(){if(ticker!==null){clearInterval(ticker);ticker=null}}
 function startTicker(){stopTicker();ticker=setInterval(tick,100)}
 function resetState(){
- stopTicker();releaseWake();stopVoice();state='ready';index=0;remaining=(phase()?.seconds||0)*1000;deadline=0;lastCount=Math.ceil(remaining/1000);renderPhase();setStateStatus('Ready to start');
+ stopTicker();releaseWake();stopVoice();state='ready';index=0;remaining=(phase()?.seconds||0)*1000;deadline=0;prepLeft=0;prepDeadline=0;prepLast=0;lastCount=Math.ceil(remaining/1000);renderPhase();setStateStatus('Ready to start');
 }
 function loadSession(s){
- if((state==='running'||state==='paused')&&!confirm('Replace the current timer with a new session?'))return false;
+ if(isBusy()&&!confirm('Replace the current timer with a new session?'))return false;
  session=s;resetState();return true;
 }
 function finish(){
- state='done';remaining=0;index=session.phases.length-1;stopTicker();releaseWake();stopVoice();safeSound([1050,1300,1050],.18);speak('Session complete');renderPhase();setStateStatus('Well done. Session complete.');
+ state='done';remaining=0;index=session.phases.length-1;stopTicker();releaseWake();stopVoice();safeSound([1050,1300,1050],.18);if(countVoice())speak('Stop. Session complete.',true);else speak('Session complete');renderPhase();setStateStatus('Well done. Session complete.');
+}
+function beginSession(startAt=clock(),now=clock(),announce=true){
+ state='running';prepLeft=0;deadline=startAt+remaining;lastCount=Math.ceil(remaining/1000);
+ renderPhase();setStateStatus('Timer running');startTicker();requestWake();
+ if(announce&&now<deadline)announcePhase(phase(),true);
+ if(now>=deadline)tick(now);
 }
 function tick(now=clock()){
- if(state!=='running'||!session)return;
- let changed=false;
+ if(!session)return;
+ if(state==='preparing'){
+  if(now>=prepDeadline){beginSession(prepDeadline,now);return}
+  prepLeft=Math.max(0,prepDeadline-now);
+  const second=Math.ceil(prepLeft/1000);
+  if(second!==prepLast&&second>=1){countCue(second);prepLast=second}
+  renderTime();return;
+ }
+ if(state!=='running')return;
+ let changed=false,prior=null;
  while(now>=deadline){
   if(index+1>=session.phases.length){finish();return}
-  index++;deadline+=phase().seconds*1000;changed=true;
+  prior=phase();index++;deadline+=phase().seconds*1000;changed=true;
  }
  remaining=Math.min(phase().seconds*1000,Math.max(0,deadline-now));
  const second=Math.ceil(remaining/1000);
- if(changed){lastCount=second;renderPhase();announcePhase(phase());setStateStatus('Timer running')}
- else{if(second!==lastCount&&second>=1&&second<=3){safeSound([680],.07)}lastCount=second;renderTime()}
+ if(changed){lastCount=second;renderPhase();announcePhase(phase(),false,prior);setStateStatus('Timer running')}
+ else{if(second!==lastCount&&second>=1&&second<=warnSeconds())countCue(second);lastCount=second;renderTime()}
 }
 async function startOrPause(){
  if(!session)return;
- if(state==='running'){
+ if(isActive()){
   tick();if(state==='done')return;
+  if(state==='preparing'){state='prep-paused';stopTicker();releaseWake();stopVoice();renderPhase();setStateStatus('Countdown paused');return}
   state='paused';stopTicker();releaseWake();stopVoice();renderPhase();setStateStatus('Paused');return;
  }
  if(state==='done')resetState();
- const fresh=state==='ready';state='running';deadline=clock()+remaining;lastCount=Math.ceil(remaining/1000);renderPhase();setStateStatus('Timer running');startTicker();const initialIndex=index;
- // Start playback in direct response to the user gesture; the timer never waits on audio.
- prepareAudio().then(()=>{if(state==='running'&&index===initialIndex&&fresh)announcePhase(phase())});
- requestWake();
+ const fresh=state==='ready';
+ if(state==='prep-paused'){
+  state='preparing';prepDeadline=clock()+prepLeft;prepLast=Math.ceil(prepLeft/1000);
+  renderPhase();setStateStatus('Get ready');startTicker();requestWake();prepareAudio();return;
+ }
+ if(fresh&&startSeconds()>0){
+  state='preparing';prepLeft=startSeconds()*1000;prepDeadline=clock()+prepLeft;prepLast=startSeconds();
+  renderPhase();setStateStatus('Get ready');startTicker();requestWake();
+  numberVoice(prepLast);prepareAudio().then(()=>{if(state==='preparing')safeSound([680],.07)});
+  return;
+ }
+ // No count-in, or resume a phase without adding preparation time.
+ const audio=prepareAudio();
+ beginSession(clock(),clock(),false);
+ if(fresh){const firstIndex=index;if(!audioCtx||audioCtx.state==='running')announcePhase(phase(),true);else audio.then(()=>{if(state==='running'&&index===firstIndex)announcePhase(phase(),true)})}
 }
 function seek(direction){
  if(!session)return;
+ if(isPrep()){
+  if(state==='preparing'&&direction>0){stopVoice();beginSession(clock(),clock());}
+  return;
+ }
  if(state==='running'){tick();if(state==='done')return}
  if(state==='done'&&direction<0){state='paused';index=session.phases.length-1;remaining=phase().seconds*1000;lastCount=Math.ceil(remaining/1000);renderPhase();setStateStatus('Paused at last phase');return}
  const next=index+direction;
  if(next<0)return;
  if(next>=session.phases.length){finish();return}
- index=next;remaining=phase().seconds*1000;lastCount=Math.ceil(remaining/1000);
- if(state==='running'){deadline=clock()+remaining;announcePhase(phase())}
+ const prior=phase();index=next;remaining=phase().seconds*1000;lastCount=Math.ceil(remaining/1000);
+ if(state==='running'){deadline=clock()+remaining;announcePhase(phase(),false,prior)}
  renderPhase();setStateStatus(state==='running'?'Timer running':state==='paused'?'Paused':'Ready to start');
 }
 function applyMute(){
@@ -313,6 +368,9 @@ async function toggleFullscreen(){
 function init(){
  const prefs=readLocal(PREF_KEY,{})||{};
  $('soundToggle').checked=prefs.sound!==false;$('voiceToggle').checked=prefs.voice===true;$('wakeToggle').checked=prefs.wake!==false;
+ $('countdownVoice').checked=prefs.countdownVoice!==false;
+ $('startCountdown').value=[0,3,5,10].includes(prefs.startCountdown)?String(prefs.startCountdown):'5';
+ $('endCountdown').value=[0,3,5].includes(prefs.endCountdown)?String(prefs.endCountdown):'3';
  $('quickTab').onclick=()=>switchTab('quick');$('planTab').onclick=()=>switchTab('plan');
  $('presets').addEventListener('click',e=>{const b=e.target.closest('[data-work]');if(!b)return;$('workSeconds').value=b.dataset.work;$('restSeconds').value=b.dataset.rest;previewQuick()});
  for(const id of ['quickName','workSeconds','restSeconds','rounds','roundRest','warmMinutes','coolMinutes','quickExercises'])$(id).addEventListener('input',previewQuick);
@@ -323,20 +381,23 @@ function init(){
  $('importPlan').onclick=()=>$('planFile').click();
  $('planFile').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';await importPlan(file)});
  $('startPause').onclick=startOrPause;$('previous').onclick=()=>seek(-1);$('next').onclick=()=>seek(1);
- $('resetBtn').onclick=()=>{if((state==='running'||state==='paused')&&!confirm('Reset the timer to the beginning?'))return;resetState()};
+ $('resetBtn').onclick=()=>{if(isBusy()&&!confirm('Reset the timer to the beginning?'))return;resetState()};
  $('muteBtn').onclick=()=>{muted=!muted;applyMute()};
  $('fullscreen').onclick=toggleFullscreen;
  document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&focusMode)toggleFocus()});
  $('soundToggle').addEventListener('change',()=>{savePrefs();if($('soundToggle').checked)prepareAudio()});
  $('voiceToggle').addEventListener('change',()=>{savePrefs();if(!$('voiceToggle').checked)stopVoice()});
+ $('countdownVoice').addEventListener('change',()=>{savePrefs();if(!$('countdownVoice').checked)stopVoice()});
+ $('startCountdown').addEventListener('change',savePrefs);
+ $('endCountdown').addEventListener('change',()=>{savePrefs();renderTime()});
  $('wakeToggle').addEventListener('change',()=>{savePrefs();if($('wakeToggle').checked)requestWake();else releaseWake()});
  $('testSound').onclick=async()=>{if(muted||!$('soundToggle').checked){alertStatus('Turn on Sound cues and unmute first.');return}if(await prepareAudio()){safeSound([680,880,1050],.11);alertStatus('Test alert played.')}};
  $('testVoice').onclick=()=>{if(muted){alertStatus('Unmute the timer first.');return}if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){alertStatus('Spoken prompts are unavailable on this browser.',true);return}speak('Get ready. Next exercise, goblet squat.',true);alertStatus('Test voice started.')};
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();requestWake();refreshPlans()}});
  window.addEventListener('storage',e=>{if(e.key===DRAFT_KEY||e.key===SAVED_KEY)refreshPlans()});
  window.addEventListener('pagehide',()=>{stopTicker();releaseWake();stopVoice()});
- window.addEventListener('pageshow',()=>{if(state==='running'){tick();if(state==='running'){startTicker();requestWake()}}});
+ window.addEventListener('pageshow',()=>{if(isActive()){tick();if(isActive()){startTicker();requestWake()}}});
  previewQuick();refreshPlans();
  const draft=sources.find(s=>s.key==='draft');
  if(draft){try{session=createFromPlan(draft.plan);switchTab('plan');setupStatus('Current Plan Studio draft loaded.')}catch{}}
