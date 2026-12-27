@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muscle Atlas · 3D Explorer</title>
+<meta name="theme-color" content="#142928">
+<style>
+:root{color-scheme:light;--ink:#183432;--sub:#637572;--paper:#f6f8f5;--panel:#fff;--line:#dde5e0;--teal:#17675c;--gold:#f8b86d;--stage:#102827}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #f2ad56;outline-offset:3px}a{color:var(--teal)}header{background:#fff;border-bottom:1px solid var(--line);padding:20px clamp(18px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:18px}header h1{font-size:25px;letter-spacing:-.7px;margin:0}header p{margin:4px 0 0;color:var(--sub);font-size:13px}header a{font-size:13px;font-weight:600}main{max-width:1440px;margin:0 auto;padding:24px clamp(12px,3vw,38px) 36px}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(325px,1fr);gap:18px;align-items:start}.viewer,.detail{border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}.viewer{background:var(--stage);color:#eff8f4}.viewTop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #ffffff17}.viewTop strong{font-size:14px}.viewTop small{color:#afc6c0;font-size:12px}.controls{display:flex;flex-wrap:wrap;gap:6px}.controls button{background:#294541;color:#edf7f3;border:1px solid #ffffff20;padding:9px 12px;border-radius:9px;font-weight:600;font-size:13px;min-height:40px}.controls button:hover{background:#3b5c55}.controls button[aria-pressed=true]{background:#e0f4ed;color:#164a3d}.stage{height:clamp(420px,66vh,720px);position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#2f4c46,#102827 72%)}#canvas{position:absolute;inset:0;touch-action:none;cursor:grab}#canvas:active{cursor:grabbing}#canvas canvas{display:block;width:100%;height:100%}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;padding:32px;text-align:center}.overlay>div{max-width:300px;background:#142c2aeb;border:1px solid #ffffff22;border-radius:14px;padding:22px}.overlay strong{display:block;font-size:19px}.overlay p{color:#c7dbd2;line-height:1.5;font-size:13px}.overlay.hidden{display:none}.tag{position:absolute;bottom:16px;left:16px;right:16px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;color:#d7e8e0;font-size:12px}.layers{padding:13px 16px;border-top:1px solid #ffffff17;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font-size:13px}.layers label{display:flex;align-items:center;gap:7px}.layers input{accent-color:#79c4ae;width:17px;height:17px}.detail{padding:20px}.detail h2{margin:4px 0 6px;font-size:25px;letter-spacing:-.6px}.detail h3{font-size:14px;margin:19px 0 7px}.muted{font-size:13px;color:var(--sub);line-height:1.5}.search{display:grid;gap:8px;margin-bottom:20px}.search label{font-weight:650;font-size:13px}.search input,.search select{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:white;color:var(--ink)}.search select{max-width:100%}.search button,.local{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--teal);font-weight:650;font-size:13px}.search button:hover,.local:hover{background:#e9f2ee}.details-head{border-top:1px solid var(--line);padding-top:16px}.region{display:block;font-size:12px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:1px}.facts{margin:18px 0 0;display:grid;gap:0}.fact{padding:12px 0;border-top:1px solid var(--line)}.fact dt{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:5px}.fact dd{margin:0;font-size:15px;line-height:1.5}.cue{background:#edf5ee;border:1px solid #d8e8dc;border-radius:12px;margin-top:14px;padding:14px;font-size:14px;line-height:1.5}.cue strong{display:block;color:#285a47;font-size:12px;margin-bottom:5px}.note{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}.source{font-size:12px;line-height:1.55;color:var(--sub);max-width:900px;margin:16px 0 0}.source a{color:inherit}.local{display:inline-block;margin:8px 0;cursor:pointer}.local input{display:none}#status{color:#b9cfc7}.loading-bar{height:4px;width:100%;background:#38554b;border-radius:6px;overflow:hidden}.loading-bar span{display:block;width:35%;height:100%;background:#a2daca;animation:slide 1.5s infinite alternate ease-in-out}@keyframes slide{to{transform:translateX(185%)}}@media(max-width:780px){header{padding:15px 16px}header h1{font-size:22px}header p{font-size:12px}header a{font-size:12px}.layout{grid-template-columns:minmax(0,1fr);gap:12px}main{padding:12px 10px 26px}.viewTop{padding:12px;gap:9px}.stage{height:clamp(390px,54vh,620px)}.controls{gap:5px}.controls button{padding:9px 10px}.detail{padding:16px}.tag{font-size:11px}.layers{padding:11px 12px;gap:12px}.details-head h2{font-size:23px}}@media(prefers-reduced-motion:reduce){.loading-bar span{animation:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header><div><h1>Muscle Atlas</h1><p>Functional anatomy for movement &amp; exercise</p></div><a href="./index.html">Original 2D atlas</a></header>
+<main>
+<div class="layout">
+<section class="viewer" aria-label="3D anatomy explorer">
+<div class="viewTop"><div><strong>3D explorer</strong><br><small id="status" role="status">Preparing model…</small></div><div class="controls"><button id="front">Front</button><button id="back">Back</button><button id="side">Side</button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset">Reset</button></div></div>
+<div class="stage"><div id="canvas" aria-label="Interactive 3D anatomy model. Drag to rotate and tap a structure to select it."></div><div id="overlay" class="overlay"><div><strong id="loadTitle">Loading anatomy</strong><p id="loadMessage">The first load downloads the open anatomical model. You can explore the muscle guides while it loads.</p><div class="loading-bar" id="progress"><span></span></div></div></div><div class="tag"><span>Drag to rotate · pinch or scroll to zoom</span><span>Tap to select</span></div></div>
+<div class="layers"><label><input type="checkbox" id="surface" checked> Surface muscles</label><label><input type="checkbox" id="deep" checked> Deep muscles</label><label><input type="checkbox" id="bones" checked> Skeleton</label><label><input type="checkbox" id="isolate"> Isolate selection</label></div>
+</section>
+<aside class="detail" aria-label="Anatomy details">
+<div class="search"><label for="query">Find a muscle or structure</label><input type="search" id="query" placeholder="e.g. gluteus, hamstrings, deltoid" autocomplete="off"><select id="pick" size="1" aria-label="Matching muscles and structures"><option>Loading structures…</option></select><button id="clear">Clear selection</button></div>
+<div class="details-head" aria-live="polite"><span class="region" id="region">Muscle explorer</span><h2 id="name">Select a structure</h2><p class="muted" id="sub">Tap the 3D body or choose a muscle from the list to see its guide.</p><dl class="facts" id="facts"></dl><div class="cue" id="cue" hidden><strong>Teaching cue</strong><span id="cueText"></span></div></div>
+<div class="note"><p class="muted">Muscle guides cover the original 14 fitness targets plus the whole deltoid. The 3D model has many more individually named structures; details for those will be added in a later release.</p><label class="local" for="local">Open a downloaded GLB model<input type="file" id="local" accept=".glb"></label><p class="muted">Educational resource, not a diagnostic tool.</p></div>
+</aside>
+</div>
+<p class="source">3D model: <a href="https://github.com/Charleeh/ecorche" target="_blank" rel="noopener">Écorché</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Based on BodyParts3D © Database Center for Life Science (CC BY 4.0) and Z-Anatomy by Gauthier Kervyn (CC BY-SA 4.0). <a href="https://github.com/Charleeh/ecorche/blob/main/ATTRIBUTION.md" target="_blank" rel="noopener">Full model credits</a>. Geometry unchanged. A single adult male anatomical reference model; individual anatomy varies.</p>
+</main>
+<script>
+const data={
+'Pectoralis major':['Chest','Horizontal adduction and internal rotation of shoulder','Dumbbell bench press; push-up; cable fly','Doorway chest stretch','Keep shoulders controlled; avoid excessive elbow flare.'],
+'Anterior deltoid':['Front shoulder','Shoulder flexion','Overhead press; front raise','Gentle shoulder extension stretch','Avoid arching the lower back.'],
+'Lateral deltoid':['Outer shoulder','Shoulder abduction','Dumbbell lateral raise; cable lateral raise','Gentle cross-body stretch','Lift with control; avoid shrugging.'],
+'Biceps brachii':['Front upper arm','Elbow flexion and forearm supination','Dumbbell curl; supinated cable curl','Gentle straight-arm biceps stretch','Keep upper arm steady.'],
+'Rectus abdominis':['Abdomen','Trunk flexion; posterior pelvic tilt','Crunch; reverse crunch','Gentle prone press-up if comfortable','Avoid pulling the neck.'],
+'Quadriceps':['Front thigh','Knee extension; rectus femoris also flexes hip','Squat; leg press; knee extension','Standing quadriceps stretch','Track knees in line with toes.'],
+'Tibialis anterior':['Front shin','Ankle dorsiflexion','Tibialis raise; band dorsiflexion','Gentle ankle plantarflexion stretch','Move slowly without forcing range.'],
+'Trapezius':['Upper and mid back','Scapular elevation, retraction and upward rotation; lower fibers assist depression','Shrug; prone Y raise; row','Gentle upper trapezius stretch','Choose exercise according to fiber region.'],
+'Posterior deltoid':['Rear shoulder','Shoulder horizontal abduction and extension','Reverse fly; rear-delt row','Cross-body shoulder stretch','Avoid swinging.'],
+'Latissimus dorsi':['Side of back','Shoulder extension and adduction','Lat pulldown; pull-up; straight-arm pulldown','Overhead lat stretch','Avoid excessive lower-back arch.'],
+'Triceps brachii':['Back upper arm','Elbow extension','Cable pushdown; overhead triceps extension','Overhead triceps stretch','Keep elbows controlled.'],
+'Gluteus maximus':['Buttocks','Hip extension and external rotation','Hip thrust; squat; Romanian deadlift','Figure-four stretch','Avoid overextending the lower back.'],
+'Hamstrings':['Back thigh','Knee flexion; most also extend hip','Leg curl; Romanian deadlift','Supine hamstring stretch','Hinge at hips with a neutral spine.'],
+'Gastrocnemius':['Calf','Ankle plantarflexion; assists knee flexion','Standing calf raise','Straight-knee calf stretch','Use controlled full comfortable range.']};
+data['Deltoid']=['Shoulder','Anterior fibers assist flexion; lateral fibers assist abduction; posterior fibers assist extension and horizontal abduction','Overhead press; lateral raise; reverse fly','Gentle cross-body shoulder stretch','Use controlled motion and choose the exercise for the intended region.'];
+const attachments={
+'Deltoid':['Lateral clavicle, acromion and spine of scapula','Deltoid tuberosity of humerus'],
+'Pectoralis major':['Medial clavicle, sternum and upper costal cartilages','Humerus at the lateral lip of the intertubercular groove'],
+'Anterior deltoid':['Lateral third of clavicle','Deltoid tuberosity of humerus'],
+'Lateral deltoid':['Acromion of scapula','Deltoid tuberosity of humerus'],
+'Posterior deltoid':['Spine of scapula','Deltoid tuberosity of humerus'],
+'Biceps brachii':['Long head: supraglenoid tubercle; short head: coracoid process','Radial tuberosity and bicipital aponeurosis'],
+'Rectus abdominis':['Pubic crest and pubic symphysis','Xiphoid process and costal cartilages of ribs 5–7'],
+'Quadriceps':['Rectus femoris: anterior inferior iliac spine and rim above acetabulum; vasti: femur','Patella via quadriceps tendon, then tibial tuberosity via patellar ligament'],
+'Tibialis anterior':['Lateral condyle and proximal lateral tibia, interosseous membrane','Medial cuneiform and base of first metatarsal'],
+'Trapezius':['Occiput, nuchal ligament and C7–T12 spinous processes','Lateral clavicle, acromion and scapular spine'],
+'Latissimus dorsi':['Lower thoracic vertebrae, thoracolumbar fascia, iliac crest and lower ribs','Floor of intertubercular groove of humerus'],
+'Triceps brachii':['Long head: infraglenoid tubercle; lateral and medial heads: posterior humerus','Olecranon of ulna'],
+'Gluteus maximus':['Posterior ilium, sacrum and coccyx','Iliotibial tract and gluteal tuberosity of femur'],
+'Hamstrings':['Mostly ischial tuberosity; short head of biceps femoris: femur','Medial proximal tibia or fibular head, depending on muscle'],
+'Gastrocnemius':['Medial and lateral femoral condyles','Calcaneus via Achilles tendon']
+};
+const $=id=>document.getElementById(id);
+const normalize=s=>String(s||'').toLowerCase().replace(/[_-]/g,' ').replace(/\s+/g,' ');
+const patterns={
+'Pectoralis major':/pectoralis major/,'Anterior deltoid':/deltoid.*(anterior|clavicul)|(anterior|clavicul).*deltoid/,'Lateral deltoid':/deltoid.*(middle|lateral|acromial)|(middle|lateral|acromial).*deltoid/,'Posterior deltoid':/deltoid.*(posterior|spinal)|(posterior|spinal).*deltoid/,'Biceps brachii':/biceps brachii/,'Rectus abdominis':/rectus abdominis/,'Quadriceps':/quadriceps|rectus femoris|vastus (lateralis|medialis|intermedius)/,'Tibialis anterior':/tibialis anterior/,'Trapezius':/trapezius/,'Latissimus dorsi':/latissimus dorsi/,'Triceps brachii':/triceps brachii/,'Gluteus maximus':/gluteus maximus/,'Hamstrings':/hamstrings|biceps femoris|semitendinosus|semimembranosus/,'Gastrocnemius':/gastrocnemius/,'Deltoid':/deltoid/
+};
+function groupFor(name){return Object.keys(patterns).find(k=>patterns[k].test(normalize(name)))||null}
+let structures=[],selected=null,selectedGroup=null,viewer=null;
+function list(){
+ const q=normalize($('query').value);
+ const opts=[...Object.keys(data).sort().filter(k=>!q||normalize(k+' '+data[k][0]).includes(q)).map(k=>({value:'g:'+k,label:k+' — guide'})),...structures.filter(s=>!q||normalize(s.name+' '+s.layer+' '+(groupFor(s.name)||'')).includes(q)).sort((a,b)=>a.name.localeCompare(b.name)).map(s=>({value:'s:'+s.id,label:s.name}))];
+ const pick=$('pick'),old=pick.value;pick.replaceChildren(new Option(opts.length?'Choose a result…':'No matching structures',''));
+ for(const o of opts)pick.append(new Option(o.label,o.value));
+ if(opts.some(o=>o.value===old))pick.value=old;
+}
+function facts(rows){const dl=$('facts');dl.replaceChildren();for(const [k,v] of rows){const wrap=document.createElement('div');wrap.className='fact';const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;wrap.append(dt,dd);dl.append(wrap)}}
+function show(group,structure){
+ selected=structure||null;selectedGroup=group||null;
+ if(structure){const layer=normalize(structure.layer);$(layer.includes('deep')?'deep':layer.includes('skeleton')?'bones':'surface').checked=true}else if(group){$('surface').checked=true;$('deep').checked=true}
+ const a=data[group];$('region').textContent=structure?structure.layer.replace(/\b\w/g,c=>c.toUpperCase()):a?a[0]:'Muscle explorer';
+ $('name').textContent=structure?structure.name:group||'Select a structure';
+ $('sub').textContent=structure?(a?'Fitness guide: '+group:'Individual anatomical structure · '+(structure.side||'midline')):a?'Fitness-target guide · both sides':'Tap the 3D body or choose a muscle from the list to see its guide.';
+ if(a){facts([['Location',a[0]],['Function',a[1]],['Origin (simplified)',attachments[group][0]],['Insertion (simplified)',attachments[group][1]],['Strengthening',a[2]],['Stretch',a[3]]]);$('cue').hidden=false;$('cueText').textContent=a[4]}
+ else{facts(structure?[['Layer',structure.layer],['Side',structure.side||'Midline / unspecified'],['Exercise guide','Not yet available for this specific structure.']]:[]);$('cue').hidden=true}
+ if(structure){$('query').value='';list();$('pick').value='s:'+structure.id}
+ else if(group){$('query').value='';list();$('pick').value='g:'+group}
+ else{$('query').value='';list();$('pick').value='';$('isolate').checked=false}
+ viewer?.highlight();
+}
+$('query').addEventListener('input',list);
+$('pick').addEventListener('change',e=>{let val=e.target.value;if(val.startsWith('g:'))show(val.slice(2));else if(val.startsWith('s:')){const s=structures.find(x=>x.id===val.slice(2));if(s)show(groupFor(s.name),s)}});
+$('clear').addEventListener('click',()=>show(null));
+list();
+</script>
+<script type="module">
+const MODEL_URLS=['./ecorche.meshopt.glb','https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.meshopt.glb','https://cdn.jsdelivr.net/gh/Charleeh/ecorche@main/model/ecorche.meshopt.glb','https://raw.githubusercontent.com/Charleeh/ecorche/main/model/ecorche.glb'];
+const fail=(title,message)=>{$('overlay').classList.remove('hidden');$('loadTitle').textContent=title;$('loadMessage').textContent=message;$('progress').style.display='none';$('status').textContent=title};
+let localLoader=null;$('local').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!localLoader){fail('3D viewer unavailable','Reload with internet access to initialize the viewer first.');return}await localLoader(f)});
+try{
+ const [THREE,{OrbitControls},{GLTFLoader},{MeshoptDecoder}]=await Promise.all([import('three'),import('three/addons/controls/OrbitControls.js'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/libs/meshopt_decoder.module.js')]);
+ const host=$('canvas'),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.01,100),renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+ host.append(renderer.domElement);renderer.domElement.tabIndex=0;
+ const control=new OrbitControls(camera,renderer.domElement);control.enableDamping=true;control.dampingFactor=.12;control.enablePan=true;control.minDistance=.22;control.maxDistance=9;
+ scene.add(new THREE.HemisphereLight(0xfff5ea,0x77938b,2.3));
+ const key=new THREE.DirectionalLight(0xfff3df,3.1);key.position.set(3,5,5);scene.add(key);
+ const fill=new THREE.DirectionalLight(0xd6f1ff,1.4);fill.position.set(-4,2,-3);scene.add(fill);
+ const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+ const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
+ let model=null,homeCenter=new THREE.Vector3(0,1,0),homeDistance=4;
+ const originalMat=new Map(),activeMat=new THREE.MeshStandardMaterial({color:0x75ded1,roughness:.57,metalness:.03,emissive:0x175b52,emissiveIntensity:.34});
+ const matches=(s)=>selected?selected.id===s.id:selectedGroup?patterns[selectedGroup].test(normalize(s.name)):false;
+ function visible(s){const layer=normalize(s.layer);const permitted=layer.includes('deep')?$('deep').checked:layer.includes('skeleton')?$('bones').checked:$('surface').checked;return permitted&&(!$('isolate').checked||(!selected&&!selectedGroup)||matches(s))}
+ function highlight(){const any=structures.some(matches);if(selectedGroup&&!selected&&!any){$('status').textContent='Guide selected · no separate matching mesh';$('isolate').checked=false}else if(structures.length){$('status').textContent=structures.length+' selectable structures'}for(const s of structures){const target=matches(s);s.mesh.visible=visible(s);s.mesh.material=target?activeMat:originalMat.get(s.mesh)}}
+ viewer={highlight};
+ function orient(x,z){camera.position.copy(homeCenter).add(new THREE.Vector3(x*homeDistance,0,z*homeDistance));control.target.copy(homeCenter);control.update()}
+ function home(){orient(0,1)}
+ function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ new ResizeObserver(resize).observe(host);resize();
+ $('front').onclick=()=>orient(0,1);$('back').onclick=()=>orient(0,-1);$('side').onclick=()=>orient(1,0);
+ $('plus').onclick=()=>zoom(.8);$('minus').onclick=()=>zoom(1.25);$('reset').onclick=()=>{$('surface').checked=$('deep').checked=$('bones').checked=true;show(null);home()};
+ function zoom(f){const dir=camera.position.clone().sub(control.target);const len=THREE.MathUtils.clamp(dir.length()*f,control.minDistance,control.maxDistance);camera.position.copy(control.target).add(dir.normalize().multiplyScalar(len));control.update()}
+ for(const id of ['surface','deep','bones','isolate'])$(id).addEventListener('change',highlight);
+ let down=null;renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,time:Date.now(),id:e.pointerId}});renderer.domElement.addEventListener('pointerup',e=>{if(!down||down.id!==e.pointerId||Math.hypot(e.clientX-down.x,e.clientY-down.y)>7||Date.now()-down.time>500){down=null;return}down=null;const b=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(structures.filter(s=>s.mesh.visible).map(s=>s.mesh),false);if(hits.length){const s=structures.find(x=>x.mesh===hits[0].object);if(s)show(groupFor(s.name),s)}});
+ function put(gltf){
+  if(model){scene.remove(model);model.traverse(o=>{if(o.isMesh)o.geometry?.dispose()})}
+  model=gltf.scene;scene.add(model);structures=[];originalMat.clear();
+  model.traverse(o=>{if(!o.isMesh)return;let Meta=o;while(Meta&&!Meta.userData?.layer&&Meta!==model)Meta=Meta.parent;const d=Meta?.userData||{};let name=d.name||o.userData.name||o.name||'Unnamed structure';let layer=d.layer||o.userData.layer||'Muscles';let side=d.side||(/^left/i.test(name)?'left':/^right/i.test(name)?'right':'');const s={id:String(structures.length),name,layer,side,mesh:o};structures.push(s);originalMat.set(o,o.material)});
+  if(!structures.length)throw new Error('The model contains no meshes');
+  const box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3());homeCenter=box.getCenter(new THREE.Vector3());homeDistance=Math.max(size.y,size.x/Math.max(.55,camera.aspect))*.61/Math.tan(THREE.MathUtils.degToRad(camera.fov/2));control.minDistance=Math.max(.1,size.y*.075);control.maxDistance=homeDistance*3;camera.near=Math.max(.001,size.y*.002);camera.far=homeDistance*10;camera.updateProjectionMatrix();
+  list();show(null);home();$('overlay').classList.add('hidden');$('status').textContent=structures.length+' selectable structures';highlight();
+ }
+ localLoader=async file=>{try{$('status').textContent='Opening local model…';const result=await loader.parseAsync(await file.arrayBuffer(),'');put(result)}catch(e){fail('Unable to open model','Choose the Écorché GLB file from its official repository.');console.error(e)}};
+ function tick(){requestAnimationFrame(tick);control.update();renderer.render(scene,camera)}home();tick();
+ let ok=false;
+ for(const url of MODEL_URLS){try{const m=await loader.loadAsync(url);put(m);ok=true;break}catch(e){console.warn('Model endpoint unavailable',url,e)}}
+ if(!ok)fail('Model could not load','Download the GLB from the Écorché repository, then tap “Open a downloaded GLB model” below the guide.');
+}catch(e){console.error(e);fail('3D viewer unavailable','This browser could not load the 3D engine. Try Safari or Chrome with an internet connection. The original muscle guides are still available.')}
+</script>
+</body>
+</html>
