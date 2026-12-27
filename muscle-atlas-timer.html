@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eef4ef"><title>Muscle Atlas · Live Class Timer</title>
+<style>
+:root{color-scheme:light;--ink:#193c34;--muted:#63776e;--paper:#eef4ef;--panel:#fff;--line:#dce6de;--accent:#176b59;--accent-strong:#115544;--accent-bg:#e3f0e9;--shadow:0 3px 15px #153a3010;--danger:#a74739;--stage:#123c33;--stage-accent:#8ce6b8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);font-weight:650;color:var(--ink);border-radius:10px;background:#fff;padding:10px 13px;line-height:1.2;min-height:40px}button:hover{border-color:#9bbcae;background:#f4faf5}button:disabled{opacity:.43;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #84c4a5;outline-offset:2px}button.primary{color:#fff;background:var(--accent);border-color:var(--accent)}button.primary:hover{background:var(--accent-strong)}button.ghost{border-color:transparent;color:var(--accent);background:transparent}button.ghost:hover{background:var(--accent-bg)}label,.fieldLabel{display:block;font-size:12px;font-weight:700;color:var(--muted)}label>input,label>select,label>textarea{margin-top:5px}input,select,textarea{width:100%;min-width:0;line-height:1.35;border:1px solid #cbdbd0;border-radius:9px;padding:10px;color:var(--ink);background:#fff}input[type=number]{font-variant-numeric:tabular-nums}input[type=checkbox]{width:auto;accent-color:var(--accent);margin:0}textarea{resize:vertical;min-height:110px}.small{font-size:12px}.muted{color:var(--muted)}.error{color:var(--danger)!important}a{color:var(--accent);font-weight:650;text-decoration:none}a:hover{text-decoration:underline}[hidden]{display:none!important}.siteHeader{background:white;border-bottom:1px solid var(--line)}.headerInner{max-width:1280px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px}.brandMark{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--accent);color:white;font-weight:800;letter-spacing:-.08em}.brand h1{margin:0;font-size:21px;line-height:1.12;letter-spacing:-.035em}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.siteHeader nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.shell{max-width:1280px;margin:auto;padding:23px}.pageTitle{margin:0 0 17px}.pageTitle h2{margin:0;font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.045em}.pageTitle p{margin:5px 0 0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(285px,350px) minmax(0,1fr);gap:18px;align-items:start}.settings{min-width:0;display:grid;gap:12px}.panel{border:1px solid var(--line);background:#fff;border-radius:15px;box-shadow:var(--shadow);padding:16px;min-width:0}.panel h3{margin:0 0 12px;font-size:17px;letter-spacing:-.025em}.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:11px;background:#eff5f0;margin-bottom:13px}.modes button{min-height:38px;border:0;background:transparent;color:var(--muted);font-size:12px;padding:9px 5px}.modes button[aria-selected=true]{background:#fff;color:var(--accent);box-shadow:0 1px 5px #25462f1c}.presetGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:4px 0 12px}.presetGrid button{min-height:32px;padding:7px 3px;font-size:12px;font-variant-numeric:tabular-nums}.presetGrid button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent);border-color:#b3d3c4}.formGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.formGrid .full{grid-column:1/-1}.quickForm label>textarea{font-size:14px}.loadButton{width:100%;margin-top:12px}.previewTime{line-height:1.4;font-size:12px;color:var(--muted);margin:9px 0 0}.previewTime strong{font-variant-numeric:tabular-nums;color:var(--accent)}.sourceLine{display:flex;gap:7px;align-items:flex-end;margin-bottom:8px}.sourceLine label{flex:1}.sourceLine button{font-size:12px;padding:10px}.planHelp{font-size:12px;color:var(--muted);line-height:1.45;margin:8px 0}.planTitle{font-size:15px;font-weight:750;line-height:1.35;margin:12px 0 2px}.alertSetting{display:flex;align-items:flex-start;gap:8px;line-height:1.4;margin:10px 0}.alertSetting input{margin-top:3px}.alertSetting label{color:var(--ink);font-weight:650;font-size:13px}.alertSetting small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:2px}.alertButtons{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.alertButtons button{font-size:12px}.stageWrap{min-width:0;display:grid;gap:16px}.timerStage{--stage:#153d34;--stage-accent:#98eabd;position:relative;overflow:hidden;color:#f6fff9;background:radial-gradient(circle at 50% 5%,#ffffff0f,transparent 52%),var(--stage);border-radius:20px;box-shadow:0 12px 30px #153c3326;min-height:505px;display:flex;flex-direction:column;padding:23px clamp(18px,3vw,36px) 24px;transition:background-color .2s ease}.timerStage[data-kind=rest]{--stage:#243e5c;--stage-accent:#bbd8ff}.timerStage[data-kind=transition]{--stage:#563a1b;--stage-accent:#ffd391}.timerStage[data-kind=warmup]{--stage:#544022;--stage-accent:#ffdb9a}.timerStage[data-kind=cooldown]{--stage:#3e365b;--stage-accent:#ded1ff}.timerStage[data-kind=done]{--stage:#244c3d;--stage-accent:#b0ebc7}.stageTop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.sessionName{min-width:0;color:#d9ede5;font-size:13px;font-weight:600;white-space:normal;overflow-wrap:anywhere;max-width:76%}.stageTop button{flex:none;color:white;background:#ffffff10;border-color:#ffffff30;font-size:12px;min-height:34px;padding:8px 10px}.stageTop button:hover{background:#ffffff25}.phasePill{align-self:center;margin:25px 0 12px;padding:6px 15px;background:#ffffff18;color:var(--stage-accent);border:1px solid #ffffff30;border-radius:99px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.13em;text-align:center}.timerNumber{font-size:clamp(76px,12.5vw,162px);line-height:1.01;text-align:center;font-weight:780;font-variant-numeric:tabular-nums;letter-spacing:-.07em;margin:0;white-space:nowrap;transform:translateX(-.025em)}.phaseName{text-align:center;font-size:clamp(21px,3.4vw,34px);font-weight:750;line-height:1.14;letter-spacing:-.03em;margin:15px 0 4px;overflow-wrap:anywhere}.phaseCue{font-size:12px;line-height:1.4;color:#e1efe8;text-align:center;max-width:640px;align-self:center;margin:0 0 6px;overflow-wrap:anywhere}.phaseInfo{text-align:center;color:#d4e5dc;font-size:13px;font-variant-numeric:tabular-nums;min-height:20px;margin:2px 0 14px}.progressTrack{height:10px;border-radius:99px;background:#ffffff27;overflow:hidden;margin:12px 0 7px}.progressTrack div{height:100%;background:var(--stage-accent);width:0;border-radius:99px;transition:width .15s linear}.progressMeta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#e2f0e8;font-variant-numeric:tabular-nums}.nextBox{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;background:#ffffff11;border:1px solid #ffffff26;border-radius:12px;margin:17px 0 15px;min-height:64px}.nextBox span{font-size:11px;display:block;font-weight:750;text-transform:uppercase;letter-spacing:.09em;color:#c3d8cf}.nextBox strong{font-size:17px;line-height:1.25;display:block;margin-top:3px;overflow-wrap:anywhere}.nextBox .nextDuration{font-size:21px;font-weight:750;flex:none;font-variant-numeric:tabular-nums;color:white}.transport{display:grid;grid-template-columns:minmax(65px,1fr) minmax(135px,2fr) minmax(65px,1fr);gap:8px}.transport button{min-height:56px;color:white;background:#ffffff14;border-color:#ffffff36;font-size:14px}.transport button:hover{background:#ffffff2b}.transport button.primaryTimer{background:var(--stage-accent);color:#11382c;border:0;font-size:18px;font-weight:800}.transport button.primaryTimer:hover{filter:brightness(1.08)}.underControls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:11px}.underControls button{background:transparent;border-color:#ffffff30;color:#e8f5ef;font-size:12px;min-height:36px}.underControls button:hover{background:#ffffff15}.timerStage:fullscreen{width:100%;height:100%;border-radius:0;max-height:none;min-height:0;justify-content:center;padding:clamp(16px,4vw,50px) clamp(20px,9vw,150px);overflow:auto}.timerStage:fullscreen .timerNumber{font-size:clamp(100px,18vw,250px)}.queuePanel{padding:16px}.queueHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.queueHead h3{margin:0 0 8px}.queueHead span{font-size:12px;color:var(--muted)}.queueList{display:grid;gap:0}.queueItem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid #edf2ec;min-width:0}.queueItem:last-child{border:0}.queueItem .qLabel{display:flex;align-items:center;gap:8px;min-width:0}.qDot{width:9px;height:9px;flex:none;border-radius:50%;background:#26906b}.qDot.rest{background:#749ed1}.qDot.transition,.qDot.warmup{background:#e3ad59}.qDot.cooldown{background:#8d74c1}.queueItem strong{font-size:13px;display:block;line-height:1.25;overflow-wrap:anywhere}.queueItem small{font-size:11px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}.queueItem time{font-weight:750;font-variant-numeric:tabular-nums;font-size:13px;flex:none}.queueEmpty{font-size:13px;color:var(--muted);padding:9px 0}.status{min-height:18px;margin:8px 0 0;font-size:12px;color:var(--accent)}.notice{font-size:12px;line-height:1.45;color:var(--muted);margin:0}.stageStatus{text-align:center;font-size:12px;margin:12px 0 0;color:#d5e7de;min-height:18px}
+@media(max-width:880px){.layout{grid-template-columns:minmax(245px,310px) minmax(0,1fr);gap:12px}.shell{padding:16px}.timerStage{min-height:480px;padding:20px}.timerNumber{font-size:clamp(70px,11vw,120px)}}@media(max-width:680px){.layout{display:flex;flex-direction:column;gap:14px}.stageWrap,.settings{width:100%}.stageWrap{order:-1}.shell{padding:12px}.headerInner{padding:12px}.siteHeader nav{font-size:12px;gap:12px}.pageTitle{margin:4px 3px 13px}.timerStage{padding:16px;min-height:0}.timerNumber{font-size:clamp(75px,20vw,130px)}.transport button{min-height:56px}.phasePill{margin:19px 0 12px}.phaseName{margin-top:10px}.nextBox{margin:13px 0}.queuePanel{padding:12px}.settings{gap:12px}}@media(max-width:380px){.timerStage{padding:13px}.sessionName{max-width:70%;font-size:12px}.timerNumber{font-size:clamp(62px,19vw,86px)}.phaseName{font-size:22px}.underControls button{padding:8px}.transport button{font-size:12px}.transport button.primaryTimer{font-size:16px}.nextBox strong{font-size:15px}}
+.focusBody{overflow:hidden}.timerStage.focusMode{position:fixed;inset:0;z-index:100;width:100%;height:100dvh;min-height:0;border-radius:0;overflow:auto;justify-content:center;padding:clamp(14px,5vw,40px);box-shadow:none}.timerStage.focusMode .timerNumber{font-size:clamp(70px,19vw,200px)} @media(max-height:550px){.timerStage.focusMode,.timerStage:fullscreen{justify-content:flex-start;padding:10px 16px}.timerStage.focusMode .timerNumber,.timerStage:fullscreen .timerNumber{font-size:clamp(64px,14vh,100px)}.timerStage.focusMode .phasePill,.timerStage:fullscreen .phasePill{margin-top:8px}.timerStage.focusMode .phaseName,.timerStage:fullscreen .phaseName{font-size:22px;margin-top:5px}.timerStage.focusMode .nextBox,.timerStage:fullscreen .nextBox{margin:6px 0;min-height:45px;padding:7px 10px}.timerStage.focusMode .transport button,.timerStage:fullscreen .transport button{min-height:40px}} </style>
+</head>
+<body>
+<header class="siteHeader"><div class="headerInner"><div class="brand"><div class="brandMark" aria-hidden="true">MA</div><div><h1>Muscle Atlas</h1><p>Live Class Timer</p></div></div><nav aria-label="Muscle Atlas sections"><a href="./muscle-atlas-planner.html">Plan Studio</a><a href="./muscle-atlas-exercises.html">Exercise Lab</a><a href="./muscle-atlas-motion.html">Motion Studio</a></nav></div></header>
+<main class="shell"><div class="pageTitle"><h2>Lead your class. Let the timer do the counting.</h2><p>Run a Plan Studio session or set up your own interval circuit.</p></div>
+<div class="layout">
+<aside class="settings" aria-label="Timer setup">
+<section class="panel"><h3>Session setup</h3><div class="modes" role="tablist" aria-label="Session source"><button id="quickTab" role="tab" aria-selected="true" aria-controls="quickPane">Quick intervals</button><button id="planTab" role="tab" aria-selected="false" aria-controls="planPane">From Plan Studio</button></div>
+<div id="quickPane" role="tabpanel" aria-labelledby="quickTab">
+<div class="fieldLabel">Work / recovery presets</div><div class="presetGrid" id="presets"><button type="button" data-work="45" data-rest="15" aria-pressed="true">45 / 15</button><button type="button" data-work="40" data-rest="20" aria-pressed="false">40 / 20</button><button type="button" data-work="30" data-rest="30" aria-pressed="false">30 / 30</button><button type="button" data-work="20" data-rest="10" aria-pressed="false">20 / 10</button></div>
+<div class="formGrid quickForm">
+<label class="full">Session name<input id="quickName" maxlength="100" value="Full-body interval circuit"></label>
+<label>Work seconds<input id="workSeconds" type="number" value="45" min="1" max="3600" step="1"></label><label>Recovery seconds<input id="restSeconds" type="number" value="15" min="0" max="1800" step="1"></label>
+<label>Rounds<input id="rounds" type="number" value="3" min="1" max="30" step="1"></label><label>Between-round sec<input id="roundRest" type="number" value="60" min="0" max="1800" step="1"></label>
+<label>Warm-up min<input id="warmMinutes" type="number" value="0" min="0" max="60" step="1"></label><label>Cool-down min<input id="coolMinutes" type="number" value="0" min="0" max="60" step="1"></label>
+<label class="full">Exercises (one per line)<textarea id="quickExercises" maxlength="4000" rows="5">Goblet squat
+Dumbbell row
+Jumping jack</textarea></label>
+</div><p class="previewTime" id="quickPreview"></p><button type="button" class="primary loadButton" id="loadQuick">Load quick timer</button>
+</div>
+<div id="planPane" role="tabpanel" aria-labelledby="planTab" hidden>
+<div class="sourceLine"><label>Choose a plan<select id="planPick"><option value="">No plans found</option></select></label><button id="refreshPlans" type="button">Refresh</button></div>
+<p id="planInfo" class="planHelp"></p><button class="primary loadButton" type="button" id="loadPlan" disabled>Load selected plan</button>
+<button class="ghost loadButton" type="button" id="importPlan">Import Plan Studio backup</button><input type="file" id="planFile" accept=".json,application/json" hidden>
+<p class="planHelp">Saved plans and the current draft appear when Plan Studio has been opened on this browser. You can also import a backup without changing the original saved plans.</p><a class="small" href="./muscle-atlas-planner.html">Open Plan Studio</a>
+</div><p class="status" role="status" id="setupStatus" aria-live="polite"></p></section>
+<section class="panel"><h3>Alerts &amp; display</h3>
+<div class="alertSetting"><input id="soundToggle" type="checkbox" checked><label for="soundToggle">Sound cues<small>Three-second countdown and phase-change tones</small></label></div>
+<div class="alertSetting"><input id="voiceToggle" type="checkbox"><label for="voiceToggle">Spoken exercise names<small>Uses your browser's available voice</small></label></div>
+<div class="alertSetting"><input id="wakeToggle" type="checkbox" checked><label for="wakeToggle">Keep screen awake<small>When supported by your browser and device</small></label></div>
+<div class="alertButtons"><button type="button" id="testSound">Test alert</button><button type="button" id="testVoice">Test voice</button></div>
+<p class="status" id="alertStatus" role="status"></p><p class="notice">Keep this tab visible for reliable sound. Screen locking, silent mode, browser restrictions or other apps may interrupt alerts. Timer continues from the clock when you return.</p>
+</section>
+</aside>
+<div class="stageWrap">
+<section class="timerStage" id="timerStage" data-kind="work" aria-label="Live timer">
+<div class="stageTop"><div class="sessionName" id="sessionName"></div><button id="fullscreen" type="button">Full screen</button></div>
+<div class="phasePill" id="phaseLabel">Ready</div><div class="timerNumber" id="countdown" aria-label="Time remaining">00:45</div>
+<h3 class="phaseName" id="phaseName"></h3><p class="phaseInfo" id="phaseInfo"></p><p class="phaseCue" id="phaseCue" hidden></p>
+<div class="progressTrack" role="progressbar" id="progressTrack" aria-label="Session progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressFill"></div></div>
+<div class="progressMeta"><span id="elapsed">00:00 elapsed</span><span id="totalTime">00:00 total</span></div>
+<div class="nextBox"><div><span>Up next</span><strong id="nextName">—</strong></div><strong class="nextDuration" id="nextTime">—</strong></div>
+<div class="transport"><button id="previous" type="button" aria-label="Previous phase">‹ Previous</button><button id="startPause" type="button" class="primaryTimer">Start</button><button id="next" type="button" aria-label="Next phase">Next ›</button></div>
+<div class="underControls"><button id="resetBtn" type="button">Reset session</button><button id="muteBtn" type="button" aria-pressed="false">Mute</button></div><p class="stageStatus" id="stageStatus" aria-live="polite"></p>
+</section>
+<section class="panel queuePanel"><div class="queueHead"><h3>Upcoming phases</h3><span id="queueCount"></span></div><div class="queueList" id="queueList"></div></section>
+</div></div></main>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const DRAFT_KEY='muscle-atlas-plan-studio-draft-v1',SAVED_KEY='muscle-atlas-plan-studio-saved-v1',PREF_KEY='muscle-atlas-timer-preferences-v1';
+const MAX_PHASES=6000,MAX_SECONDS=86400;
+const KINDS={work:'Work',rest:'Recovery',transition:'Transition',warmup:'Warm-up',cooldown:'Cool-down',done:'Complete'};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const str=(v,max=180)=>typeof v==='string'?v.trim().slice(0,max):'';
+const clock=()=>Date.now();
+function formatTime(s){const n=Math.max(0,Math.ceil(s));const hh=Math.floor(n/3600),mm=Math.floor(n%3600/60),ss=n%60;return hh?hh+':'+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0'):String(Math.floor(n/60)).padStart(2,'0')+':'+String(ss).padStart(2,'0')}
+function integer(v,min,max,label){if(v===''||v===null||v===undefined)throw Error(label+' is required.');const n=Number(v);if(!Number.isInteger(n)||n<min||n>max)throw Error(label+' must be between '+min+' and '+max+'.');return n}
+function addPhase(schedule,kind,title,seconds,details={}){
+ if(seconds===0)return;
+ if(!Number.isInteger(seconds)||seconds<0)throw Error('Invalid phase duration.');
+ if(schedule.phases.length>=MAX_PHASES||schedule.total+seconds>MAX_SECONDS)throw Error('Session exceeds the 24-hour / 6,000-phase timer limit.');
+ schedule.phases.push({kind,title,seconds,start:schedule.total,...details});schedule.total+=seconds;
+}
+function createQuick(config){
+ const name=str(config.name,100)||'Interval circuit';
+ const work=integer(config.work,1,3600,'Work seconds'),rest=integer(config.rest,0,1800,'Recovery seconds'),rounds=integer(config.rounds,1,30,'Rounds'),roundRest=integer(config.roundRest,0,1800,'Between-round seconds');
+ const warm=integer(config.warm,0,60,'Warm-up minutes')*60,cool=integer(config.cool,0,60,'Cool-down minutes')*60;
+ const exercises=String(config.exercises||'').split(/\r?\n/).map(n=>n.trim().slice(0,180)).filter(Boolean);
+ if(!exercises.length||exercises.length>40)throw Error('Enter 1–40 exercise names, one per line.');
+ const s={name,source:'Quick intervals',phases:[],total:0};
+ addPhase(s,'warmup','Warm-up',warm,{context:'Prepare for the main circuit'});
+ for(let r=1;r<=rounds;r++){
+  const context='Round '+r+' of '+rounds;
+  for(let i=0;i<exercises.length;i++){
+   const title=exercises[i],contextFull=context+' · Exercise '+(i+1)+' of '+exercises.length;
+   addPhase(s,'work',title,work,{context:contextFull,exercise:title});
+   addPhase(s,'rest','Recovery',rest,{context,after:title});
+  }
+  if(r<rounds)addPhase(s,'transition','Between rounds',roundRest,{context:'Round '+r+' complete'});
+ }
+ addPhase(s,'cooldown','Cool-down',cool,{context:'Gradually reduce effort'});
+ return s;
+}
+function createFromPlan(p){
+ if(!p||typeof p!=='object'||p.version!==1||!Array.isArray(p.sections)||!p.sections.length||p.sections.length>50)throw Error('This is not a supported Plan Studio plan.');
+ const s={name:str(p.title,120)||'Untitled plan',source:'Plan Studio',phases:[],total:0};
+ let rows=0;
+ for(const section of p.sections){
+  if(!section||!Array.isArray(section.rows)||section.rows.length>200)throw Error('Invalid plan block.');
+  rows+=section.rows.length;if(rows>500)throw Error('Too many rows in the plan.');
+  const sectionName=str(section.name,120)||'Session block',rounds=integer(section.rounds,1,20,'Block rounds'),transition=integer(section.transition,0,1800,'Block transition');
+  const type=/warm.?up|arrival/i.test(sectionName)?'warmup':/cool.?down|relaxation|closing/i.test(sectionName)?'cooldown':'work';
+  for(let round=1;round<=rounds;round++){
+   const roundContext=sectionName+(rounds>1?' · Round '+round+' of '+rounds:'');
+   for(const row of section.rows){
+    if(!row||typeof row!=='object')throw Error('Invalid exercise entry.');
+    const name=str(row.name,180)||'Custom activity',rest=integer(row.rest,0,1800,'Recovery seconds');
+    if(row.mode==='reps'){
+     const sets=integer(row.sets,1,30,'Sets'),setSeconds=integer(row.setSeconds,1,1200,'Estimated seconds per set');
+     for(let set=1;set<=sets;set++){
+      const context=roundContext+' · Set '+set+' of '+sets+(str(row.reps,60)?' · '+str(row.reps,60)+' reps':'')+(str(row.load,80)?' · '+str(row.load,80):'');
+      addPhase(s,type,name,setSeconds,{context,exercise:name,estimated:true,cue:str(row.cue,1000)});
+      addPhase(s,'rest','Recovery',rest,{context:roundContext+' · Set '+set+' of '+sets,after:name});
+     }
+    }else{
+     if(row.mode!=='timed')throw Error('Unsupported exercise format.');
+     const duration=integer(row.duration,0,3600,'Work seconds');
+     addPhase(s,type,name,duration,{context:roundContext,exercise:name,cue:str(row.cue,1000)});
+     addPhase(s,'rest','Recovery',rest,{context:roundContext,after:name});
+    }
+   }
+  }
+  addPhase(s,'transition','Block transition',transition,{context:sectionName+' complete'});
+ }
+ if(!s.phases.length)throw Error('This plan has no timed activities. Add exercises or durations in Plan Studio.');
+ return s;
+}
+function readLocal(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch{return fallback}}
+let imported=[],sources=[];
+function listSources(){
+ const result=[];
+ const draft=readLocal(DRAFT_KEY,null);
+ if(draft&&typeof draft==='object')result.push({key:'draft',label:'Current draft',plan:draft});
+ const saved=readLocal(SAVED_KEY,[]);
+ if(Array.isArray(saved))saved.slice(0,100).forEach((p,i)=>{if(p&&typeof p==='object')result.push({key:'saved-'+i,label:'Saved plan',plan:p})});
+ return [...result,...imported];
+}
+function planOptionTitle(entry){return entry.label+' — '+(str(entry.plan.title,120)||'Untitled session')}
+function selectedSource(){return sources.find(s=>s.key===$('planPick').value)}
+function renderPlanInfo(){
+ const candidate=selectedSource();
+ if(!candidate){$('planInfo').textContent='No Plan Studio plans found. Open Plan Studio in this browser or import a backup.';$('loadPlan').disabled=true;return}
+ try{const s=createFromPlan(candidate.plan);$('planInfo').textContent=formatTime(s.total)+' total · '+s.phases.length+' phases'+(s.phases.some(p=>p.estimated)?' · set intervals use estimated durations':'');$('loadPlan').disabled=false}
+ catch(e){$('planInfo').textContent=e.message;$('loadPlan').disabled=true}
+}
+function refreshPlans(preferred){
+ const prior=preferred||$('planPick').value;sources=listSources();
+ $('planPick').innerHTML=sources.length?sources.map(s=>'<option value="'+esc(s.key)+'">'+esc(planOptionTitle(s))+'</option>').join(''):'<option value="">No plans found</option>';
+ $('planPick').value=sources.some(s=>s.key===prior)?prior:(sources[0]?.key||'');
+ renderPlanInfo();
+}
+function setupStatus(message,error=false){$('setupStatus').textContent=message;$('setupStatus').classList.toggle('error',error)}
+function alertStatus(message,error=false){$('alertStatus').textContent=message;$('alertStatus').classList.toggle('error',error)}
+function readQuick(){return {name:$('quickName').value,work:$('workSeconds').value,rest:$('restSeconds').value,rounds:$('rounds').value,roundRest:$('roundRest').value,warm:$('warmMinutes').value,cool:$('coolMinutes').value,exercises:$('quickExercises').value}}
+function previewQuick(){
+ try{const s=createQuick(readQuick());$('quickPreview').innerHTML='<strong>'+formatTime(s.total)+'</strong> total · '+s.phases.length+' phases. Recovery is included after each exercise.';$('loadQuick').disabled=false}
+ catch(e){$('quickPreview').textContent=e.message;$('loadQuick').disabled=true}
+ for(const b of $('presets').querySelectorAll('[data-work]'))b.setAttribute('aria-pressed',String(b.dataset.work===$('workSeconds').value&&b.dataset.rest===$('restSeconds').value));
+}
+function switchTab(mode){
+ $('quickTab').setAttribute('aria-selected',String(mode==='quick'));
+ $('planTab').setAttribute('aria-selected',String(mode==='plan'));
+ $('quickPane').hidden=mode!=='quick';$('planPane').hidden=mode!=='plan';
+ if(mode==='plan')refreshPlans();
+}
+async function importPlan(file){
+ if(!file)return;
+ if(file.size>4*1024*1024){setupStatus('Backup exceeds 4 MB.',true);return}
+ try{
+  const raw=JSON.parse(await file.text());let entries=[];
+  if(raw&&raw.format==='muscle-atlas-plan-studio'&&raw.version===1){
+   if(raw.draft)entries.push({label:'Imported draft',plan:raw.draft});
+   if(!Array.isArray(raw.saved)||raw.saved.length>100)throw Error('Invalid backup collection.');
+   entries.push(...raw.saved.map(p=>({label:'Imported saved plan',plan:p})));
+  }else entries=[{label:'Imported plan',plan:raw}];
+  const valid=[];let rejected=0;
+  for(const entry of entries){try{createFromPlan(entry.plan);valid.push(entry)}catch{rejected++}}
+  if(!valid.length)throw Error('No supported plans with timed activities found.');
+  imported=valid.map((entry,i)=>({...entry,key:'import-'+i}));
+  refreshPlans(imported[0].key);setupStatus('Imported '+valid.length+' '+(valid.length===1?'plan':'plans')+(rejected?' ('+rejected+' empty or unsupported)':'')+'. Select and load a plan.');
+ }catch(e){setupStatus('Could not import: '+e.message,true)}
+}
+let session=null,index=0,state='ready',remaining=0,deadline=0,lastCount=0,muted=false,ticker=null,audioCtx=null,wakeLock=null,focusMode=false;
+function phase(){return session?.phases[index]||null}
+function nextWork(from){return session?.phases.slice(from).find(p=>p.kind==='work'||p.kind==='warmup'||p.kind==='cooldown')||null}
+function titleFor(p,i){if(!p)return 'Session complete';if(p.kind==='rest'||p.kind==='transition'){const future=nextWork(i+1);return p.title+(future?' · then '+future.title:'')}return p.title}
+function safeSound(frequencies=[880],duration=.09){
+ if(muted||!$('soundToggle').checked||!audioCtx||audioCtx.state!=='running')return;
+ try{const start=audioCtx.currentTime;frequencies.forEach((f,i)=>{const t=start+i*(duration+.04),o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.17,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+duration);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+duration+.01)})}catch{}
+}
+async function prepareAudio(){
+ if(muted||!$('soundToggle').checked)return false;
+ const C=window.AudioContext||window.webkitAudioContext;
+ if(!C){alertStatus('Sound is not supported in this browser.',true);return false}
+ try{if(!audioCtx||audioCtx.state==='closed')audioCtx=new C();if(audioCtx.state==='suspended')await audioCtx.resume();return audioCtx.state==='running'}catch{alertStatus('Sound could not start. Try the Test alert button.',true);return false}
+}
+function stopVoice(){try{window.speechSynthesis?.cancel()}catch{}}
+function speak(text,force=false){
+ if(muted||(!force&&!$('voiceToggle').checked)||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+ try{window.speechSynthesis.cancel();const u=new window.SpeechSynthesisUtterance(text.slice(0,180));u.lang='en-CA';u.rate=1.02;window.speechSynthesis.speak(u)}catch{alertStatus('Voice prompts could not start.',true)}
+}
+function announcePhase(p){
+ if(!p)return;safeSound(p.kind==='rest'?[520]:p.kind==='transition'?[620,620]:[880,1050],.12);
+ if(p.kind==='rest'||p.kind==='transition'){const next=nextWork(index+1);speak(p.title+(next?'. Next, '+next.title:''))}else speak(p.title);
+}
+async function requestWake(){
+ if(!$('wakeToggle').checked||state!=='running'||!navigator.wakeLock||document.visibilityState!=='visible'||wakeLock)return;
+ try{
+  const lock=await navigator.wakeLock.request('screen');
+  if(state!=='running'||!$('wakeToggle').checked){await lock.release();return}
+  wakeLock=lock;lock.addEventListener('release',()=>{if(wakeLock===lock)wakeLock=null});
+ }catch{alertStatus('Screen wake lock is unavailable. Keep your screen on manually.')}
+}
+function releaseWake(){const lock=wakeLock;wakeLock=null;if(lock)try{lock.release().catch(()=>{})}catch{}}
+function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify({sound:$('soundToggle').checked,voice:$('voiceToggle').checked,wake:$('wakeToggle').checked}))}catch{}}
+function setStateStatus(text){$('stageStatus').textContent=text}
+function renderQueue(){
+ const list=$('queueList');
+ if(!session||state==='done'){$('queueCount').textContent='';list.innerHTML='<div class="queueEmpty">'+(state==='done'?'All phases completed.':'Load a timer to preview phases.')+'</div>';return}
+ const upcoming=session.phases.slice(index+1,index+8);const count=session.phases.length-index-1;
+ $('queueCount').textContent=count?count+' remaining':'Last phase';
+ list.innerHTML=upcoming.length?upcoming.map(p=>'<div class="queueItem"><div class="qLabel"><span class="qDot '+p.kind+'" aria-hidden="true"></span><div><strong>'+esc(p.title)+'</strong><small>'+esc(KINDS[p.kind]+(p.context?' · '+p.context:''))+'</small></div></div><time>'+formatTime(p.seconds)+'</time></div>').join(''):'<div class="queueEmpty">This is the final phase.</div>';
+}
+function renderPhase(){
+ const p=phase(),done=state==='done';
+ $('sessionName').textContent=session?.name||'No session loaded';
+ $('timerStage').dataset.kind=done?'done':p?.kind||'work';
+ $('phaseLabel').textContent=done?'Complete':state==='ready'?'Ready · '+(KINDS[p?.kind]||''):state==='paused'?'Paused · '+(KINDS[p?.kind]||''):KINDS[p?.kind]||'Ready';
+ $('phaseName').textContent=done?'Session complete':p?.title||'Choose a session';
+ $('phaseInfo').textContent=done?session.phases.length+' phases finished':p?(p.context||'')+(p.estimated?' · estimated set time':'')+(p.after?' · After '+p.after:''):'';
+ $('phaseCue').hidden=done||!p?.cue;$('phaseCue').textContent=!done&&p?.cue?'Cue: '+p.cue.slice(0,260):'';
+ const next=done?null:session?.phases[index+1];
+ $('nextName').textContent=next?titleFor(next,index+1):'Session complete';
+ $('nextTime').textContent=next?formatTime(next.seconds):'—';
+ $('startPause').textContent=done?'Restart':state==='running'?'Pause':state==='paused'?'Resume':'Start';
+ $('startPause').disabled=!session;
+ $('previous').disabled=!session||index===0&&!done;
+ $('next').disabled=!session||done;
+ $('resetBtn').disabled=!session;
+ renderQueue();
+ renderTime();
+}
+function renderTime(){
+ const p=phase(),done=state==='done',t=done?0:Math.max(0,remaining)/1000;
+ const count=formatTime(t);if($('countdown').textContent!==count)$('countdown').textContent=count;
+ if($('countdown').getAttribute('aria-label')!=='Time remaining '+count)$('countdown').setAttribute('aria-label','Time remaining '+count);
+ const total=session?.total||0;
+ const elapsed=done?total:p?Math.min(total,p.start+Math.max(0,p.seconds-t)):0;
+ $('elapsed').textContent=formatTime(Math.floor(elapsed))+' elapsed';
+ $('totalTime').textContent=formatTime(total)+' total';
+ const pct=total?Math.max(0,Math.min(100,elapsed/total*100)):0;
+ $('progressFill').style.width=pct+'%';$('progressTrack').setAttribute('aria-valuenow',String(Math.floor(pct)));
+}
+function stopTicker(){if(ticker!==null){clearInterval(ticker);ticker=null}}
+function startTicker(){stopTicker();ticker=setInterval(tick,100)}
+function resetState(){
+ stopTicker();releaseWake();stopVoice();state='ready';index=0;remaining=(phase()?.seconds||0)*1000;deadline=0;lastCount=Math.ceil(remaining/1000);renderPhase();setStateStatus('Ready to start');
+}
+function loadSession(s){
+ if((state==='running'||state==='paused')&&!confirm('Replace the current timer with a new session?'))return false;
+ session=s;resetState();return true;
+}
+function finish(){
+ state='done';remaining=0;index=session.phases.length-1;stopTicker();releaseWake();stopVoice();safeSound([1050,1300,1050],.18);speak('Session complete');renderPhase();setStateStatus('Well done. Session complete.');
+}
+function tick(now=clock()){
+ if(state!=='running'||!session)return;
+ let changed=false;
+ while(now>=deadline){
+  if(index+1>=session.phases.length){finish();return}
+  index++;deadline+=phase().seconds*1000;changed=true;
+ }
+ remaining=Math.min(phase().seconds*1000,Math.max(0,deadline-now));
+ const second=Math.ceil(remaining/1000);
+ if(changed){lastCount=second;renderPhase();announcePhase(phase());setStateStatus('Timer running')}
+ else{if(second!==lastCount&&second>=1&&second<=3){safeSound([680],.07)}lastCount=second;renderTime()}
+}
+async function startOrPause(){
+ if(!session)return;
+ if(state==='running'){
+  tick();if(state==='done')return;
+  state='paused';stopTicker();releaseWake();stopVoice();renderPhase();setStateStatus('Paused');return;
+ }
+ if(state==='done')resetState();
+ const fresh=state==='ready';state='running';deadline=clock()+remaining;lastCount=Math.ceil(remaining/1000);renderPhase();setStateStatus('Timer running');startTicker();const initialIndex=index;
+ // Start playback in direct response to the user gesture; the timer never waits on audio.
+ prepareAudio().then(()=>{if(state==='running'&&index===initialIndex&&fresh)announcePhase(phase())});
+ requestWake();
+}
+function seek(direction){
+ if(!session)return;
+ if(state==='running'){tick();if(state==='done')return}
+ if(state==='done'&&direction<0){state='paused';index=session.phases.length-1;remaining=phase().seconds*1000;lastCount=Math.ceil(remaining/1000);renderPhase();setStateStatus('Paused at last phase');return}
+ const next=index+direction;
+ if(next<0)return;
+ if(next>=session.phases.length){finish();return}
+ index=next;remaining=phase().seconds*1000;lastCount=Math.ceil(remaining/1000);
+ if(state==='running'){deadline=clock()+remaining;announcePhase(phase())}
+ renderPhase();setStateStatus(state==='running'?'Timer running':state==='paused'?'Paused':'Ready to start');
+}
+function applyMute(){
+ $('muteBtn').textContent=muted?'Unmute':'Mute';$('muteBtn').setAttribute('aria-pressed',String(muted));if(muted)stopVoice();else prepareAudio();
+}
+function toggleFocus(){
+ focusMode=!focusMode;$('timerStage').classList.toggle('focusMode',focusMode);document.body.classList.toggle('focusBody',focusMode);
+ $('fullscreen').textContent=focusMode?'Exit focus':'Full screen';
+}
+async function toggleFullscreen(){
+ const stage=$('timerStage');
+ if(focusMode){toggleFocus();return}
+ if(document.fullscreenElement){try{await document.exitFullscreen()}catch{}return}
+ if(stage.requestFullscreen){try{await stage.requestFullscreen();return}catch{}}
+ toggleFocus();
+}
+function init(){
+ const prefs=readLocal(PREF_KEY,{})||{};
+ $('soundToggle').checked=prefs.sound!==false;$('voiceToggle').checked=prefs.voice===true;$('wakeToggle').checked=prefs.wake!==false;
+ $('quickTab').onclick=()=>switchTab('quick');$('planTab').onclick=()=>switchTab('plan');
+ $('presets').addEventListener('click',e=>{const b=e.target.closest('[data-work]');if(!b)return;$('workSeconds').value=b.dataset.work;$('restSeconds').value=b.dataset.rest;previewQuick()});
+ for(const id of ['quickName','workSeconds','restSeconds','rounds','roundRest','warmMinutes','coolMinutes','quickExercises'])$(id).addEventListener('input',previewQuick);
+ $('loadQuick').onclick=()=>{try{const s=createQuick(readQuick());if(loadSession(s)){setupStatus('Quick timer loaded.');if(innerWidth<=680)$('timerStage').scrollIntoView({behavior:'smooth',block:'start'})}}catch(e){setupStatus(e.message,true)}};
+ $('refreshPlans').onclick=()=>{refreshPlans();setupStatus('Plan list refreshed.')};
+ $('planPick').addEventListener('change',renderPlanInfo);
+ $('loadPlan').onclick=()=>{const entry=selectedSource();if(!entry)return;try{if(loadSession(createFromPlan(entry.plan))){setupStatus('Plan loaded. The original plan is unchanged.');if(innerWidth<=680)$('timerStage').scrollIntoView({behavior:'smooth',block:'start'})}}catch(e){setupStatus(e.message,true)}};
+ $('importPlan').onclick=()=>$('planFile').click();
+ $('planFile').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';await importPlan(file)});
+ $('startPause').onclick=startOrPause;$('previous').onclick=()=>seek(-1);$('next').onclick=()=>seek(1);
+ $('resetBtn').onclick=()=>{if((state==='running'||state==='paused')&&!confirm('Reset the timer to the beginning?'))return;resetState()};
+ $('muteBtn').onclick=()=>{muted=!muted;applyMute()};
+ $('fullscreen').onclick=toggleFullscreen;
+ document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&focusMode)toggleFocus()});
+ $('soundToggle').addEventListener('change',()=>{savePrefs();if($('soundToggle').checked)prepareAudio()});
+ $('voiceToggle').addEventListener('change',()=>{savePrefs();if(!$('voiceToggle').checked)stopVoice()});
+ $('wakeToggle').addEventListener('change',()=>{savePrefs();if($('wakeToggle').checked)requestWake();else releaseWake()});
+ $('testSound').onclick=async()=>{if(muted||!$('soundToggle').checked){alertStatus('Turn on Sound cues and unmute first.');return}if(await prepareAudio()){safeSound([680,880,1050],.11);alertStatus('Test alert played.')}};
+ $('testVoice').onclick=()=>{if(muted){alertStatus('Unmute the timer first.');return}if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){alertStatus('Spoken prompts are unavailable on this browser.',true);return}speak('Get ready. Next exercise, goblet squat.',true);alertStatus('Test voice started.')};
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();requestWake();refreshPlans()}});
+ window.addEventListener('storage',e=>{if(e.key===DRAFT_KEY||e.key===SAVED_KEY)refreshPlans()});
+ window.addEventListener('pagehide',()=>{stopTicker();releaseWake();stopVoice()});
+ window.addEventListener('pageshow',()=>{if(state==='running'){tick();if(state==='running'){startTicker();requestWake()}}});
+ previewQuick();refreshPlans();
+ const draft=sources.find(s=>s.key==='draft');
+ if(draft){try{session=createFromPlan(draft.plan);switchTab('plan');setupStatus('Current Plan Studio draft loaded.')}catch{}}
+ if(!session){session=createQuick(readQuick());switchTab('quick')}
+ resetState();
+}
+init();
+</script>
+</body></html>
