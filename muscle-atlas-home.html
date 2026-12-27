@@ -21,7 +21,7 @@
 <header class="header"><div class="headInner"><div class="brand"><img src="./muscle-atlas-icon-192.png" width="44" height="44" alt=""><div><h1>Muscle Atlas</h1><p>Anatomy &amp; class planning</p></div></div><div id="connection" class="connection" role="status">Checking connection…</div></div></header>
 <main class="shell">
 <section class="hero"><div><h2>Exercise videos & movement</h2><p>Watch demonstrations, explore anatomy and plan your classes.</p></div><button id="installButton" class="install">Install app</button></section>
-<section class="section" aria-labelledby="videoHeading"><div class="sectionHead"><h3 id="videoHeading">Watch &amp; learn</h3><span>8 animated clips</span></div><a class="videoFeature" href="./muscle-atlas-videos.html"><img src="./ma-video-squat-v1.jpg" alt="Anatomical squat demonstration" width="420" height="420"><div><h4>Video Library</h4><p>Short exercise demonstrations</p><span class="featurePlay">▶ Watch now</span></div></a></section>
+<section class="section" aria-labelledby="videoHeading"><div class="sectionHead"><h3 id="videoHeading">Watch &amp; learn</h3><span>34 animated clips</span></div><a class="videoFeature" href="./muscle-atlas-videos.html"><img src="./ma-video-squat-v1.jpg" alt="Anatomical squat demonstration" width="420" height="420"><div><h4>Video Library</h4><p>Short exercise demonstrations</p><span class="featurePlay">▶ Watch now</span></div></a></section>
 <section class="section" aria-labelledby="exploreHeading"><div class="sectionHead"><h3 id="exploreHeading">Learn &amp; explore</h3><span>Internet needed for 3D models</span></div>
 <div class="cards">
 <a class="tile" href="./muscle-atlas-3d.html" data-online="true"><div class="tileTag">3D</div><div class="tileCopy"><h4>3D Explorer</h4><p>Muscle anatomy</p></div><span class="tileArrow" aria-hidden="true">›</span></a>
@@ -54,9 +54,9 @@ $('installButton').addEventListener('click',async()=>{if(deferredPrompt){const p
 async function offlineReady(){
  try{
   const names=await caches.keys();
-  if(!names.includes('muscle-atlas-pwa-v2'))return false;
-  const c=await caches.open('muscle-atlas-pwa-v2');
-  const needed=['muscle-atlas-home.html','muscle-atlas-planner.html','muscle-atlas-timer.html','muscle-atlas-tracker.html','muscle-atlas-mobility.html','muscle-atlas-videos.html',...['squat','push_up','crunch','jumping_jack','side_bend','chin_up','pike_push_up','handstand_push_up'].flatMap(x=>['ma-video-'+x+'-v1.jpg','ma-video-'+x+'-v1.mp4'])];
+  if(!names.includes('muscle-atlas-pwa-v3'))return false;
+  const c=await caches.open('muscle-atlas-pwa-v3');
+  const needed=['muscle-atlas-home.html','muscle-atlas-planner.html','muscle-atlas-timer.html','muscle-atlas-tracker.html','muscle-atlas-mobility.html','muscle-atlas-videos.html',...['squat','push_up','crunch','jumping_jack','side_bend','chin_up','pike_push_up','handstand_push_up','goblet_squat','leg_press','leg_extension','seated_leg_curl','romanian_deadlift','hip_thrust','hip_abduction','standing_calf_raise','step_up','reverse_lunge','barbell_back_squat','barbell_front_squat','split_squat','bulgarian_split_squat','forward_lunge','lateral_lunge','lateral_step_up','conventional_deadlift','sumo_deadlift','single_leg_rdl','lying_leg_curl','seated_calf_raise','hip_adduction','cable_glute_kickback','floor_glute_bridge','tibialis_raise'].flatMap(x=>['ma-video-'+x+'-v1.jpg','ma-video-'+x+'-v1.mp4'])];
   const checks=await Promise.all(needed.map(x=>c.match(new URL(x,location.href).href)));
   return checks.every(Boolean);
  }catch{return false}

@@ -275,7 +275,7 @@ function renderExercise(ex,rotate=true){
  if(!ex){viewer?.highlight();return}
  $('exerciseCategory').textContent=ex.category;
  $('exerciseName').textContent=ex.name;
- const videoByExercise={ex46:'squat',ex12:'push_up',ex87:'crunch',ex93:'jumping_jack',ex73:'chin_up',ex92:'pike_push_up'};const watch=$('watchDemo');watch.hidden=!videoByExercise[ex.id];if(videoByExercise[ex.id])watch.href='./muscle-atlas-videos.html?clip='+videoByExercise[ex.id];
+ const videoByExercise={ex46:'squat',ex12:'push_up',ex87:'crunch',ex93:'jumping_jack',ex73:'chin_up',ex92:'pike_push_up',ex0:'goblet_squat',ex1:'leg_press',ex2:'leg_extension',ex3:'seated_leg_curl',ex4:'romanian_deadlift',ex5:'hip_thrust',ex6:'hip_abduction',ex7:'standing_calf_raise',ex8:'step_up',ex9:'reverse_lunge',ex47:'barbell_back_squat',ex48:'barbell_front_squat',ex49:'split_squat',ex50:'bulgarian_split_squat',ex51:'forward_lunge',ex52:'lateral_lunge',ex53:'lateral_step_up',ex54:'conventional_deadlift',ex55:'sumo_deadlift',ex56:'single_leg_rdl',ex57:'lying_leg_curl',ex58:'seated_calf_raise',ex59:'hip_adduction',ex60:'cable_glute_kickback',ex61:'floor_glute_bridge',ex62:'tibialis_raise'};const watch=$('watchDemo');watch.hidden=!videoByExercise[ex.id];if(videoByExercise[ex.id])watch.href='./muscle-atlas-videos.html?clip='+videoByExercise[ex.id];
  $('exerciseEquipment').textContent=ex.equipment;
  paintRoleList('primaryList',ex.primary);paintRoleList('secondaryList',ex.secondary);
  $('exerciseSetup').textContent=ex.setup;$('exerciseMovement').textContent=ex.movement;$('exerciseCue').textContent=ex.cue;$('exerciseModify').textContent=ex.modify;
