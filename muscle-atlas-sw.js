@@ -1,7 +1,7 @@
 /* Muscle Atlas: same-origin static tools and immutable exercise video assets only. */
 'use strict';
 const PREFIX='muscle-atlas-pwa-';
-const CACHE=PREFIX+'v3';
+const CACHE=PREFIX+'v4';
 const base=new URL('./',self.registration.scope);
 const clipIds=['squat','push_up','crunch','jumping_jack','side_bend','chin_up','pike_push_up','handstand_push_up','goblet_squat','leg_press','leg_extension','seated_leg_curl','romanian_deadlift','hip_thrust','hip_abduction','standing_calf_raise','step_up','reverse_lunge','barbell_back_squat','barbell_front_squat','split_squat','bulgarian_split_squat','forward_lunge','lateral_lunge','lateral_step_up','conventional_deadlift','sumo_deadlift','single_leg_rdl','lying_leg_curl','seated_calf_raise','hip_adduction','cable_glute_kickback','floor_glute_bridge','tibialis_raise'];
 const mediaFiles=clipIds.flatMap(id=>['ma-video-'+id+'-v1.jpg','ma-video-'+id+'-v1.mp4']);
